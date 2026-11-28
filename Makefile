@@ -6,30 +6,36 @@
 #    By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/05 11:20:42 by marisous          #+#    #+#              #
-#    Updated: 2026/11/26 23:21:26 by marisous         ###   ########.fr        #
+#    Updated: 2026/11/28 22:59:09 by marisous         ###   ########.fr        #
 #                                                                              #
 #******************************************************************************#
 
+DEBUG = 0
+WALLOW = 0
+SHELL := /bin/bash
+
 CC	= cc
 CFLAGS	= -Wall -Wextra -Werror $(addprefix -I, $(INC_FOLDERS))
-CFLAGS	= -Wall -Wextra $(addprefix -I, $(INC_FOLDERS))
-CFLAGS	+= -g -O0
+ifeq ($(WALLOW),1)
+	CFLAGS	= -Wall -Wextra $(addprefix -I, $(INC_FOLDERS))
+endif
+ifeq ($(DEBUG),1)
+	CFLAGS	+= -g -O0
+endif
 
 NAME	= libftprintf.a
 
 SRC_FOLDER_1	= libft
 SRC_FOLDER_2	= .
 
-
 OBJ_FOLDER	= objs
 
 PART_1	= 	strlen memset bzero toupper tolower \
-		strnstr atoi calloc isdigit atoi strlcpy \
-		strdup itoa putchar_fd putstr_fd strncmp	
+		strnstr atoi calloc isdigit strlcpy \
+		strdup putchar_fd putstr_fd strncmp	
 
-PART_2	= 	ibasetoa striter \
+PART_2	= 	printf ubasetoa striter \
 		number_handler string_handler variadic_handler \
-		printf
 
 SRCS1	=	$(addsuffix .c, $(addprefix ft_, $(PART_1)))
 SRCS2	=	$(addsuffix .c, $(addprefix ft_, $(PART_2)))
@@ -61,17 +67,12 @@ fclean: clean
 
 re: fclean all
 
-run: main.c $(NAME)
-	$(CC) $(CFLAGS) $^ -o run
-
-.PHONY: all clean fclean re test test_% norm unitests eclean
+.PHONY: all clean fclean re norm eclean test
 
 test:
 	@echo NAME=$(NAME)
 	@echo OBJS=$(OBJS)
 	@echo SRCS=$(SRCS)
-
-SHELL := /bin/bash
 
 norm:
 	norminette $(SRCS) libft/libft.h ft_printf.h | grep -v ": OK!" ; status=$${PIPESTATUS[0]} ; exit $$status	
@@ -81,4 +82,7 @@ eclean:
 	rm -fv compile_commands.json
 	bear -- make
 	$(MAKE) fclean
+
+run: main.c $(NAME)
+	$(CC) $(CFLAGS) $^ -o run
 

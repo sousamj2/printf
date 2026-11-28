@@ -1,0 +1,18 @@
+[
+  {
+    "file": "ft_ibasetoa.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-c",
+      "ft_ibasetoa.c",
+      "-o",
+      "objs/ft_ibasetoa.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_ibasetoa.o"
+  }
+]

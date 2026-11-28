@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 11:37:44 by marisous          #+#    #+#             */
-/*   Updated: 2026/11/26 22:50:56 by marisous         ###   ########.fr       */
+/*   Updated: 2026/11/28 22:42:00 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ typedef struct s_fnum
  * @return Pointer to a null-terminated, heap-allocated string, or @c NULL
  *         if the allocation fails.
  */
-char	*ft_ibasetoa(long long n, int n_base);
+char	*ft_ubasetoa(unsigned long n, int n_base);
 
 /**
  * @brief Applies a character-mapping function to every byte of a string.
@@ -137,42 +137,6 @@ void	ft_putchars_n_fd(const char c, int fd, int n);
  * @param n  Maximum number of characters to write.
  */
 void	ft_putstr_fd_n(const char *s, int fd, int n);
-
-/**
- * @brief Populates the prefix fields of a t_fnum for a numeric conversion.
- *
- * Determines and heap-allocates the appropriate prefix string based on the
- * conversion specifier and active flags:
- * - @c 'p' or @c 'x'/'X' with @c FLAG_HASH → @c "0x" (or @c "0X").
- * - Negative @c 'd' value → @c "-" (and negates @p *nb so the caller
- *   works with the absolute value).
- * - @c FLAG_PLUS active → @c "+".
- * - @c FLAG_SPACE active → @c " ".
- * - Otherwise sets @c fnum->prenum to the empty string @c "".
- *
- * @param nb    Pointer to the value being formatted; negated in place for
- *              negative @c 'd' conversions.
- * @param fconf Pointer to the parsed format specifier.
- * @param fnum  Pointer to the t_fnum structure whose @c prenum and
- *              @c len_prenum fields are filled in.
- * @return Length of the prefix string written to @c fnum->prenum.
- */
-int		ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum);
-
-/**
- * @brief Builds the numeric string and prefix for a formatted output.
- *
- * Calls ft_prenum_handler() to set the sign/prefix, then converts the
- * absolute value to base 16 (for @c p, @c x, @c X) or base 10 (for all
- * other numeric specifiers) using ft_ibasetoa().  For @c 'X' the prefix
- * and digit string are both upper-cased in place via ft_striter().
- *
- * @param nb    The value to format.
- * @param fconf Pointer to the parsed format specifier.
- * @param fnum  Pointer to the t_fnum structure that receives the results;
- *              @c num and @c len_num are set by this function.
- */
-void	formated_number(long long nb, t_format *fconf, t_fnum *fnum);
 
 /**
  * @brief Writes a formatted integer (or pointer) to stdout.

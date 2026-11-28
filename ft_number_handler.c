@@ -6,20 +6,59 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:46:23 by marisous          #+#    #+#             */
-/*   Updated: 2026/11/27 00:03:37 by marisous         ###   ########.fr       */
+/*   Updated: 2026/11/28 22:31:30 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 #include "libft/libft.h"
+#include <limits.h>
 
-int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum)
+static void	ft_clear_allocations(t_fnum *fnum);
+
+/**
+ * @brief Populates the prefix fields of a t_fnum for a numeric conversion.
+ *
+ * Determines and heap-allocates the appropriate prefix string based on the
+ * conversion specifier and active flags:
+ * - @c 'p' or @c 'x'/'X' with @c FLAG_HASH → @c "0x" (or @c "0X").
+ * - Negative @c 'd' value → @c "-" (and negates @p *nb so the caller
+ *   works with the absolute value).
+ * - @c FLAG_PLUS active → @c "+".
+ * - @c FLAG_SPACE active → @c " ".
+ * - Otherwise sets @c fnum->prenum to the empty string @c "".
+ *
+ * @param nb    Pointer to the value being formatted; negated in place for
+ *              negative @c 'd' conversions.
+ * @param fconf Pointer to the parsed format specifier.
+ * @param fnum  Pointer to the t_fnum structure whose @c prenum and
+ *              @c len_prenum fields are filled in.
+ * @return Length of the prefix string written to @c fnum->prenum.
+ */
+static int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum);
+
+/**
+ * @brief Builds the numeric string and prefix for a formatted output.
+ *
+ * Calls ft_prenum_handler() to set the sign/prefix, then converts the
+ * absolute value to base 16 (for @c p, @c x, @c X) or base 10 (for all
+ * other numeric specifiers) using ft_ibasetoa().  For @c 'X' the prefix
+ * and digit string are both upper-cased in place via ft_striter().
+ *
+ * @param nb    The value to format.
+ * @param fconf Pointer to the parsed format specifier.
+ * @param fnum  Pointer to the t_fnum structure that receives the results;
+ *              @c num and @c len_num are set by this function.
+ */
+static void	formated_number(long long nb, t_format *fconf, t_fnum *fnum);
+
+static int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum)
 {
 	fnum->prenum = NULL;
 	if (fconf->opt == 'p'
 		|| (ft_tolower(fconf->opt) == 'x' && fconf->flag & FLAG_HASH))
 		fnum->prenum = ft_strdup("0x");
-	else if (*nb < 0 && fconf->opt == 'd')
+	else if (*nb < 0 && (fconf->opt == 'd' || fconf->opt == 'i'))
 	{
 		*nb = - (*nb);
 		fnum->prenum = ft_strdup("-");
@@ -34,34 +73,32 @@ int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum)
 	return (fnum->len_prenum);
 }
 
-void	formated_number(long long nb, t_format *fconf, t_fnum *fnum)
+static void	formated_number(long long nb, t_format *fconf, t_fnum *fnum)
 {
 	fnum->nzeros = 0;
 	fnum->nspaces = 0;
 	ft_prenum_handler(&nb, fconf, fnum);
 	if (fconf->opt == 'p' || ft_tolower(fconf->opt) == 'x')
 	{
-		fnum->num = ft_ibasetoa((unsigned long long)nb, 16);
+		fnum->num = ft_ubasetoa(nb, 16);
 		if (fconf->opt == 'X')
 		{
 			ft_striter(fnum->prenum, ft_toupper);
 			ft_striter(fnum->num, ft_toupper);
 		}
 	}
-	else if (fconf->opt == 'u')
-		fnum->num = ft_ibasetoa(nb, 10);
 	else
-		fnum->num = ft_ibasetoa(nb, 10);
+		fnum->num = ft_ubasetoa(nb, 10);
 	fnum->len_num = (int) ft_strlen(fnum->num);
 }
 
-/* '' (left-justified) < '0' (left zeros) < '-' (left spaces)*/
-/* '' (no char for positive sign) < ' ' (space for positive sign) <
-   '+' (plus * for positive sign) done */
-/* '#' For 'x' and 'X' show '0x/X'. Always present in 'p' done */
-/* precision: min number of digits */
-/* width: min number of chars */
-/* digits_number >= precision >= width */
+static void	ft_clear_allocations(t_fnum *fnum)
+{
+	free(fnum->num);
+	if (fnum->prenum != NULL && ft_strlen(fnum->prenum) > 0)
+		free(fnum->prenum);
+}
+
 int	ft_itoa_formatted(long long nb, t_format *fconf)
 {
 	t_fnum	fnum;
@@ -86,8 +123,14 @@ int	ft_itoa_formatted(long long nb, t_format *fconf)
 	ft_putstr_fd(fnum.num, 1);
 	if (fconf->flag & FLAG_MINUS)
 		ft_putchars_n_fd(' ', 1, fnum.nspaces);
-	free(fnum.num);
-	if (fnum.prenum != NULL && ft_strlen(fnum.prenum) > 0)
-		free(fnum.prenum);
+	ft_clear_allocations(&fnum);
 	return (fnum.len_num + fnum.nspaces + fnum.nzeros + fnum.len_prenum);
 }
+
+/* '' (left-justified) < '0' (left zeros) < '-' (left spaces)*/
+/* '' (no char for positive sign) < ' ' (space for positive sign) <
+   '+' (plus * for positive sign) done */
+/* '#' For 'x' and 'X' show '0x/X'. Always present in 'p' done */
+/* precision: min number of digits */
+/* width: min number of chars */
+/* digits_number >= precision >= width */

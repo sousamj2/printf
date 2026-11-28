@@ -6,14 +6,13 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 15:36:15 by marisous          #+#    #+#             */
-/*   Updated: 2026/11/26 16:11:27 by marisous         ###   ########.fr       */
+/*   Updated: 2026/11/28 22:45:45 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
 # define LIBFT_H
 
-# include <stddef.h>
 # include <stdlib.h>
 # include <unistd.h>
 # include <stdint.h>
@@ -35,15 +34,6 @@ int				ft_isdigit(int c);
  * @return Difference s1[i] - s2[i] at the first mismatch, or 0 if identical.
  */
 int				ft_strncmp(const char *s1, const char *s2, size_t n);
-
-/**
- * @brief Allocates and returns a string representing the integer received as
- * an argument. Negative numbers are handled.
- *
- * @param n Integer to convert.
- * @return String representing the integer, or NULL if allocation fails.
- */
-char			*ft_itoa(int n);
 
 /**
  * @brief Outputs the character 'c' to the given file descriptor.
@@ -114,15 +104,15 @@ int				ft_toupper(int c);
  */
 int				ft_tolower(int c);
 
-/**
- * @brief Applies the function 'f' on each character of the string passed as
- * argument, passing its index as first argument. Each character is passed by
- * address to 'f' to be modified if necessary.
- *
- * @param s String on which to iterate.
- * @param f Function to apply to each character of 's' and its index.
- */
-void			ft_striteri(char *s, void (*f)(unsigned int, char*));
+/* /\** */
+/*  * @brief Applies the function 'f' on each character of the string passed as */
+/*  * argument, passing its index as first argument. Each character is passed by */
+/*  * address to 'f' to be modified if necessary. */
+/*  * */
+/*  * @param s String on which to iterate. */
+/*  * @param f Function to apply to each character of 's' and its index. */
+/*  *\/ */
+/* void			ft_striteri(char *s, void (*f)(unsigned int, char*)); */
 
 /**
  * @brief Converts the initial portion of the string pointed to by nptr to int.

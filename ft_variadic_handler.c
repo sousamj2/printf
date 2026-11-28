@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:31 by marisous          #+#    #+#             */
-/*   Updated: 2026/11/26 23:38:07 by marisous         ###   ########.fr       */
+/*   Updated: 2026/11/28 22:31:57 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ char	*ft_next_conv(char *c, t_format *fconf)
 		else if (*c >= '1' && *c <= '9' && fconf->prec < 0)
 		{
 			fconf->width = ft_atoi(c);
-			c += (ft_strlen(ft_itoa(fconf->width)) - 1);
+			c += (ft_strlen(ft_ubasetoa(fconf->width, 10)) - 1);
 		}
 		else if (*c == '#')
 			fconf->flag |= FLAG_HASH;
