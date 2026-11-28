@@ -86,25 +86,25 @@ typedef struct s_fnum
 }	t_fnum;
 
 /**
- * @brief Converts a signed integer to a heap-allocated string in any base.
+ * @brief Converts an unsigned integer to a heap-allocated string in any base.
  *
- * Handles negative values by prepending a @c '-' sign.  The returned
- * pointer is always the beginning of the allocation (not an interior
- * pointer), so it can be passed directly to @c free().
+ * Converts @p n (treated as unsigned) to its textual representation in
+ * the given base.  The returned pointer is the start of the allocation and
+ * can be passed directly to @c free().
  *
- * @param n      The integer to convert.
- * @param n_base The numeric base (e.g. 10 for decimal, 16 for hexadecimal).
+ * @param n      The unsigned value to convert.
+ * @param n_base The numeric base (e.g. @c 10 for decimal, @c 16 for hex).
  * @return Pointer to a null-terminated, heap-allocated string, or @c NULL
  *         if the allocation fails.
  */
-char	*ft_ubasetoa(unsigned long n, int n_base);
+char	*ft_ubasetoa(unsigned long long n, int n_base);
 
 /**
  * @brief Applies a character-mapping function to every byte of a string.
  *
  * Iterates over @p s in place, replacing each character with the return
- * value of @p f (cast to @c char).  The function receives each character
- * as @c unsigned char to avoid undefined behaviour with standard @c ctype
+ * value of @p f (cast to @c char).  Each character is passed to @p f as
+ * @c unsigned char to avoid undefined behaviour with standard @c ctype
  * functions.
  *
  * @param s Pointer to the null-terminated string to transform (modified
@@ -127,27 +127,16 @@ void	ft_striter(char *s, int (*f)(int));
 void	ft_putchars_n_fd(const char c, int fd, int n);
 
 /**
- * @brief Writes at most @p n bytes of a string to a file descriptor.
- *
- * Stops early if the null terminator is reached before @p n characters
- * have been written.
- *
- * @param s  Pointer to the string to write.
- * @param fd The file descriptor to write to.
- * @param n  Maximum number of characters to write.
- */
-void	ft_putstr_fd_n(const char *s, int fd, int n);
-
-/**
  * @brief Writes a formatted integer (or pointer) to stdout.
  *
  * Applies precision (minimum digits), field width, left/right justification,
  * zero-padding, prefix, and sign rules as described by @p fconf.  Special
- * case: a null pointer (@c 'p' with value 0) outputs the literal @c "(nil)".
- * Frees the heap buffers inside @p fnum before returning.
+ * case: a null pointer (@c 'p' with value @c 0) outputs the literal
+ * @c "(nil)".  Heap buffers allocated during formatting are freed before
+ * returning.
  *
- * @param nb    The value to format; for @c 'p' and unsigned types it is
- *              cast at the call site before being passed as @c long long.
+ * @param nb    The value to format.  For @c 'p' and unsigned specifiers the
+ *              caller casts to @c long long before passing.
  * @param fconf Pointer to the parsed format specifier (precision, width,
  *              flags, and conversion option).
  * @return Total number of characters written to stdout.
@@ -171,51 +160,29 @@ int		ft_str_formatted(char *s, t_format *fconf);
 /**
  * @brief Writes a single formatted character argument to stdout.
  *
- * Outputs @p c via @c ft_putchar_fd() to file descriptor 1.  Width and
- * flag modifiers are not applied to character conversions in this
- * implementation.
+ * Outputs @p c via @c ft_putchar_fd() to file descriptor @c 1.
  *
  * @param c The character value obtained from the variadic argument list.
- * @return Always returns 1 (one character written).
+ * @return Always returns @c 1 (one character written).
  */
 int		ft_char_formatted(int c);
-
-/**
- * @brief Scans a format string past @c % to find and parse one conversion.
- *
- * Starting at @p format (which points at the @c % character), advances
- * through flag characters (@c -, @c 0, @c #, @c +, @c space), an optional
- * field-width digit sequence, an optional @c .precision, and finally the
- * conversion specifier letter.  All parsed modifiers are written into
- * @p fconf.
- *
- * @param format Pointer to the @c % that opens the conversion specifier.
- * @param fconf  Pointer to a t_format structure to fill in; must be
- *               zero-initialised (prec = width = -1, flag = 0) by the
- *               caller before the first call.
- * @return Pointer to the conversion specifier character inside @p format,
- *         or @c NULL if the end of the string is reached without finding
- *         one.
- */
-char	*ft_next_conv(char *format, t_format *fconf);
 
 /**
  * @brief Dispatches a single @c % conversion to the appropriate formatter.
  *
  * Called by ft_printf() whenever a @c % (other than @c %%) is encountered.
- * Initialises a t_format, calls ft_next_conv() to parse the specifier,
+ * Initialises a @c t_format, calls @c ft_next_conv() to parse the specifier,
  * then dispatches to ft_char_formatted(), ft_str_formatted(), or
  * ft_itoa_formatted() based on the conversion option.  The return value
- * of each formatter is added (minus one, because the caller also increments
- * @p *retval by one) to @p *retval.
+ * of each formatter minus one is added to @p *retval (the caller increments
+ * by one for the character that opened the specifier).
  *
  * @param format Pointer to the @c % character in the original format string.
  * @param ap     Pointer to the variadic argument list maintained by
  *               ft_printf().
  * @param retval Pointer to the running character count; updated in place.
- * @return Number of characters in @p format consumed (i.e., the offset
- *         from @p format to the conversion specifier character), so that
- *         the caller can advance its cursor correctly.
+ * @return Offset from @p format to the conversion specifier character, so
+ *         the caller can advance its cursor past the whole specifier.
  */
 int		ft_handle_vargs(char *format, va_list *ap, int *retval);
 
@@ -232,16 +199,14 @@ int		ft_handle_vargs(char *format, va_list *ap, int *retval);
  * Supported conversion specifiers: @c c, @c s, @c p, @c d, @c i,
  * @c u, @c x, @c X.
  *
- * Supported flags (bonus): @c -, @c 0, @c #, @c +, @c (space).
+ * Supported flags (bonus): @c -, @c 0, @c #, @c +, @c ' ' (space).
  *
- * @param format Null-terminated format string following the same
- *               @c %[flags][width][.precision]specifier grammar as the
- *               standard printf(3).
+ * @param format Null-terminated format string following the
+ *               @c %[flags][width][.precision]specifier grammar of
+ *               the standard printf(3).
  * @param ...    Variadic arguments matching the conversion specifiers in
  *               @p format.
- * @return Total number of characters written to stdout, or a negative
- *         value on error (not currently implemented; errors from underlying
- *         @c write calls are not propagated).
+ * @return Total number of characters written to stdout.
  */
 int		ft_printf(const char *format, ...);
 #endif

@@ -13,6 +13,26 @@
 #include "ft_printf.h"
 #include "libft/libft.h"
 
+/**
+ * @brief Scans a format string past @c % to find and parse one conversion.
+ *
+ * Advances @p c past flag characters (@c -, @c 0, @c #, @c +, @c space),
+ * an optional field-width digit sequence, an optional @c .precision value,
+ * and finally the conversion specifier letter.  All parsed modifiers are
+ * written into @p fconf.  Width parsing advances @p c by the number of
+ * digits consumed so the outer loop does not re-process them.
+ *
+ * @param c     Pointer into the format string; on entry points at or after
+ *              the @c % character.
+ * @param fconf Pointer to a @c t_format structure to fill in; must be
+ *              initialised with @c prec = @c width = @c -1 and @c flag = @c 0
+ *              by the caller before the call.
+ * @return Pointer to the conversion specifier character inside the format
+ *         string, or @c NULL if the end of string is reached without
+ *         finding a recognised specifier.
+ */
+static char	*ft_next_conv(char *c, t_format *fconf);
+
 int	ft_handle_vargs(char *cur, va_list *ap, int *retval)
 {
 	t_format	fconf;
@@ -42,7 +62,7 @@ int	ft_handle_vargs(char *cur, va_list *ap, int *retval)
 	return (next - cur);
 }
 
-char	*ft_next_conv(char *c, t_format *fconf)
+static char	*ft_next_conv(char *c, t_format *fconf)
 {
 	while (*c != '\0')
 	{

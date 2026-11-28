@@ -14,6 +14,16 @@
 #include "libft/libft.h"
 #include <limits.h>
 
+/**
+ * @brief Frees the heap buffers inside a t_fnum after output is complete.
+ *
+ * Always frees @c fnum->num.  Frees @c fnum->prenum only when it is non-NULL
+ * and non-empty (the empty-string sentinel @c "" is a string literal and must
+ * not be passed to @c free()).
+ *
+ * @param fnum Pointer to the @c t_fnum whose @c num and @c prenum fields are
+ *             to be released.
+ */
 static void	ft_clear_allocations(t_fnum *fnum);
 
 /**

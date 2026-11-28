@@ -13,6 +13,20 @@
 #include "ft_printf.h"
 #include "libft/libft.h"
 
+/**
+ * @brief Writes at most @p n bytes of a string to a file descriptor.
+ *
+ * Iterates over @p s character by character, calling @c ft_putchar_fd() for
+ * each one, and stops as soon as the null terminator is reached or @p n
+ * characters have been written, whichever comes first.
+ *
+ * @param s  Pointer to the string to write (need not be null-terminated if
+ *           @p n is within the allocated region).
+ * @param fd The file descriptor to write to.
+ * @param n  Maximum number of characters to write.
+ */
+static void	ft_putstr_fd_n(const char *s, int fd, int n);
+
 int	ft_char_formatted(int c)
 {
 	ft_putchar_fd(c, 1);
@@ -40,7 +54,7 @@ int	ft_str_formatted(char *s, t_format *fconf)
 	return (len + nspaces);
 }
 
-void	ft_putstr_fd_n(const char *s, int fd, int n)
+static void	ft_putstr_fd_n(const char *s, int fd, int n)
 {
 	int	index;
 

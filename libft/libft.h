@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 15:36:15 by marisous          #+#    #+#             */
-/*   Updated: 2026/11/28 22:45:45 by marisous         ###   ########.fr       */
+/*   Updated: 2026/11/28 23:38:15 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,16 +103,6 @@ int				ft_toupper(int c);
  * @return Converted lowercase character, or c unchanged if not uppercase.
  */
 int				ft_tolower(int c);
-
-/* /\** */
-/*  * @brief Applies the function 'f' on each character of the string passed as */
-/*  * argument, passing its index as first argument. Each character is passed by */
-/*  * address to 'f' to be modified if necessary. */
-/*  * */
-/*  * @param s String on which to iterate. */
-/*  * @param f Function to apply to each character of 's' and its index. */
-/*  *\/ */
-/* void			ft_striteri(char *s, void (*f)(unsigned int, char*)); */
 
 /**
  * @brief Converts the initial portion of the string pointed to by nptr to int.

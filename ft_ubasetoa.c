@@ -12,6 +12,24 @@
 
 #include "libft/libft.h"
 
+/**
+ * @brief Allocates the output buffer and computes the highest power for
+ *        the base conversion.
+ *
+ * Counts the number of digits needed to represent @p n in @p n_base, then
+ * allocates a zero-filled buffer of that size (plus the null terminator).
+ * Also walks the value to find the largest power of @p n_base that fits,
+ * which @c ft_ubasetoa() uses as the starting divisor.
+ *
+ * @param n       The unsigned value to convert.
+ * @param n_base  The numeric base.
+ * @param nchars  Out-parameter: total buffer size allocated (digit count + 1
+ *                for the null terminator).
+ * @param power   Out-parameter: largest power of @p n_base not exceeding
+ *                @p n, used as the initial divisor by the caller.
+ * @return Pointer to the zero-initialised heap buffer, or @c NULL on
+ *         allocation failure.
+ */
 static char	*ft_ubasetoa_mem(unsigned long long n, int n_base,
 					size_t *nchars, unsigned long long *power)
 {
