@@ -145,8 +145,8 @@ make run
 ## Testing
 
 > [!NOTE]
-> `main.c` and the `run` binary in the repository are **not part of the submitted version**.
-> They are kept for local testing and can be built with `make run`.
+> You can uncomment the main function under the ft_printf.c file and build a tester with `make run` (commented in the Makefile).
+> `./run` will execute the printf and the ft\_printf together comparing the result side-by-side.
 
 A quick sanity check for each specifier:
 
@@ -185,7 +185,7 @@ valgrind --leak-check=full ./run
 
 ## AI usage
 
-For conceptual questions and hints during development I used a ChatGPT project configured with the same CS50-style policy as in the libft and get_next_line projects: hints and correctness checks only, no full solutions.
+For conceptual questions and hints during development I used a ChatGPT project configured with the same CS50-style policy: hints and correctness checks only, no full solutions.
 
 Additionally, I used an AI agent (Google Antigravity) for the following:
 

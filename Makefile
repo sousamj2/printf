@@ -6,7 +6,7 @@
 #    By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/05 11:20:42 by marisous          #+#    #+#              #
-#    Updated: 2026/11/30 16:59:28 by marisous         ###   ########.fr        #
+#    Updated: 2026/11/30 17:21:41 by marisous         ###   ########.fr        #
 #                                                                              #
 #******************************************************************************#
 
@@ -83,6 +83,6 @@ re: fclean all
 # 	bear -- make
 # 	$(MAKE) fclean
 
-# run: main.c $(NAME)
+# run: $(NAME)
 # 	$(CC) $(CFLAGS) $^ -o run
 
