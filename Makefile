@@ -6,7 +6,7 @@
 #    By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/05 11:20:42 by marisous          #+#    #+#              #
-#    Updated: 2026/12/01 16:12:46 by marisous         ###   ########.fr        #
+#    Updated: 2026/12/01 16:28:39 by marisous         ###   ########.fr        #
 #                                                                              #
 #******************************************************************************#
 
@@ -33,7 +33,7 @@ OBJ_FOLDER	= objs
 
 PART_1	= 	strlen memset bzero toupper tolower \
 		strnstr atoi calloc isdigit strlcpy \
-		strdup putchar_fd putstr_fd strncmp	
+		strdup putchar_fd putstr_fd strncmp
 
 PART_2	= 	printf ubasetoa striter \
 		number_handler string_handler variadic_handler \
@@ -41,7 +41,7 @@ PART_2	= 	printf ubasetoa striter \
 SRCS1	=	$(addsuffix .c, $(addprefix ft_, $(PART_1)))
 SRCS2	=	$(addsuffix .c, $(addprefix ft_, $(PART_2)))
 SRCS	=	$(addprefix $(SRC_FOLDER_1)/, $(SRCS1))	\
-		$(addprefix $(SRC_FOLDER_2)/, $(SRCS2)) 
+		$(addprefix $(SRC_FOLDER_2)/, $(SRCS2))
 OBJS	= 	$(addprefix $(OBJ_FOLDER)/, 	$(SRCS1:.c=.o) \
 						$(SRCS2:.c=.o))
 
@@ -53,14 +53,14 @@ $(NAME): $(OBJS)
 	@# s create the [s]ymbol index.
 	ar rcs $(NAME) $(OBJS)
 
-objs/%.o: $(SRC_FOLDER_1)/%.c 
+objs/%.o: $(SRC_FOLDER_1)/%.c
 	@mkdir -p objs/
 	$(CC) $(CFLAGS) -c $^ -o $@
 objs/%.o: $(SRC_FOLDER_2)/%.c
 	@mkdir -p objs/
 	$(CC) $(CFLAGS) -c $^ -o $@
 
-clean: 
+clean:
 	rm -rf $(OBJ_FOLDER)
 
 fclean: clean
@@ -68,22 +68,22 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re norm eclean test
+.PHONY: all clean fclean re # norm eclean test
 
-test:
-	@echo NAME=$(NAME)
-	@echo OBJS=$(OBJS)
-	@echo SRCS=$(SRCS)
+# test:
+# 	@echo NAME=$(NAME)
+# 	@echo OBJS=$(OBJS)
+# 	@echo SRCS=$(SRCS)
 
-norm:
-	norminette $(SRCS) libft/libft.h ft_printf.h | grep -v ": OK!" ; status=$${PIPESTATUS[0]} ; exit $$status	
-	@echo Norminette: all OK!
+# norm:
+# 	norminette $(SRCS) libft/libft.h ft_printf.h | grep -v ": OK!" ; status=$${PIPESTATUS[0]} ; exit $$status
+# 	@echo Norminette: all OK!
 
-eclean:
-	rm -fv compile_commands.json
-	bear -- make
-	$(MAKE) fclean
+# eclean:
+# 	rm -fv compile_commands.json
+# 	bear -- make
+# 	$(MAKE) fclean
 
-run: main.c $(NAME)
-	$(CC) $(CFLAGS) $^ -o run
+# run: $(NAME)
+# 	$(CC) $(CFLAGS) $^ -o run
 
