@@ -1,18 +1,322 @@
 [
   {
-    "file": "ft_ibasetoa.c",
+    "file": "libft/ft_strlen.c",
     "arguments": [
       "/usr/lib64/ccache/cc",
       "-Wall",
       "-Wextra",
-      "-g",
-      "-O0",
+      "-Werror",
+      "-Ilibft",
       "-c",
-      "ft_ibasetoa.c",
+      "libft/ft_strlen.c",
       "-o",
-      "objs/ft_ibasetoa.o"
+      "objs/ft_strlen.o"
     ],
     "directory": "/home/sargedas/work/Projects42/printf",
-    "output": "objs/ft_ibasetoa.o"
+    "output": "objs/ft_strlen.o"
+  },
+  {
+    "file": "libft/ft_memset.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "libft/ft_memset.c",
+      "-o",
+      "objs/ft_memset.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_memset.o"
+  },
+  {
+    "file": "libft/ft_bzero.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "libft/ft_bzero.c",
+      "-o",
+      "objs/ft_bzero.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_bzero.o"
+  },
+  {
+    "file": "libft/ft_toupper.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "libft/ft_toupper.c",
+      "-o",
+      "objs/ft_toupper.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_toupper.o"
+  },
+  {
+    "file": "libft/ft_tolower.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "libft/ft_tolower.c",
+      "-o",
+      "objs/ft_tolower.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_tolower.o"
+  },
+  {
+    "file": "libft/ft_strnstr.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "libft/ft_strnstr.c",
+      "-o",
+      "objs/ft_strnstr.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_strnstr.o"
+  },
+  {
+    "file": "libft/ft_atoi.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "libft/ft_atoi.c",
+      "-o",
+      "objs/ft_atoi.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_atoi.o"
+  },
+  {
+    "file": "libft/ft_calloc.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "libft/ft_calloc.c",
+      "-o",
+      "objs/ft_calloc.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_calloc.o"
+  },
+  {
+    "file": "libft/ft_isdigit.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "libft/ft_isdigit.c",
+      "-o",
+      "objs/ft_isdigit.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_isdigit.o"
+  },
+  {
+    "file": "libft/ft_strlcpy.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "libft/ft_strlcpy.c",
+      "-o",
+      "objs/ft_strlcpy.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_strlcpy.o"
+  },
+  {
+    "file": "libft/ft_strdup.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "libft/ft_strdup.c",
+      "-o",
+      "objs/ft_strdup.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_strdup.o"
+  },
+  {
+    "file": "libft/ft_putchar_fd.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "libft/ft_putchar_fd.c",
+      "-o",
+      "objs/ft_putchar_fd.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_putchar_fd.o"
+  },
+  {
+    "file": "libft/ft_putstr_fd.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "libft/ft_putstr_fd.c",
+      "-o",
+      "objs/ft_putstr_fd.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_putstr_fd.o"
+  },
+  {
+    "file": "libft/ft_strncmp.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "libft/ft_strncmp.c",
+      "-o",
+      "objs/ft_strncmp.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_strncmp.o"
+  },
+  {
+    "file": "ft_printf.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "ft_printf.c",
+      "-o",
+      "objs/ft_printf.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_printf.o"
+  },
+  {
+    "file": "ft_ubasetoa.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "ft_ubasetoa.c",
+      "-o",
+      "objs/ft_ubasetoa.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_ubasetoa.o"
+  },
+  {
+    "file": "ft_striter.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "ft_striter.c",
+      "-o",
+      "objs/ft_striter.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_striter.o"
+  },
+  {
+    "file": "ft_number_handler.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "ft_number_handler.c",
+      "-o",
+      "objs/ft_number_handler.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_number_handler.o"
+  },
+  {
+    "file": "ft_string_handler.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "ft_string_handler.c",
+      "-o",
+      "objs/ft_string_handler.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_string_handler.o"
+  },
+  {
+    "file": "ft_variadic_handler.c",
+    "arguments": [
+      "/usr/lib64/ccache/cc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ilibft",
+      "-c",
+      "ft_variadic_handler.c",
+      "-o",
+      "objs/ft_variadic_handler.o"
+    ],
+    "directory": "/home/sargedas/work/Projects42/printf",
+    "output": "objs/ft_variadic_handler.o"
   }
 ]

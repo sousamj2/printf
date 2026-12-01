@@ -6,12 +6,12 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:47:54 by marisous          #+#    #+#             */
-/*   Updated: 2026/11/26 22:50:41 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:17:09 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include "libft/libft.h"
+#include "libft.h"
 
 /**
  * @brief Writes at most @p n bytes of a string to a file descriptor.
@@ -27,13 +27,13 @@
  */
 static void	ft_putstr_fd_n(const char *s, int fd, int n);
 
-int	ft_char_formatted(int c)
+int	ft_char_formatted(int c, int fd)
 {
-	ft_putchar_fd(c, 1);
+	ft_putchar_fd(c, fd);
 	return (1);
 }
 
-int	ft_str_formatted(char *s, t_format *fconf)
+int	ft_str_formatted(char *s, t_format *fconf, int fd)
 {
 	int		nspaces;
 	int		len;
@@ -47,10 +47,10 @@ int	ft_str_formatted(char *s, t_format *fconf)
 	if (nspaces < 0)
 		nspaces = 0;
 	if (!(fconf->flag & FLAG_MINUS))
-		ft_putchars_n_fd(' ', 1, nspaces);
-	ft_putstr_fd_n(s, 1, len);
+		ft_putchars_n_fd(' ', fd, nspaces);
+	ft_putstr_fd_n(s, fd, len);
 	if (fconf->flag & FLAG_MINUS)
-		ft_putchars_n_fd(' ', 1, nspaces);
+		ft_putchars_n_fd(' ', fd, nspaces);
 	return (len + nspaces);
 }
 

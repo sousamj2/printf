@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 11:37:44 by marisous          #+#    #+#             */
-/*   Updated: 2026/11/28 22:42:00 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:21:31 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,7 +141,7 @@ void	ft_putchars_n_fd(const char c, int fd, int n);
  *              flags, and conversion option).
  * @return Total number of characters written to stdout.
  */
-int		ft_itoa_formatted(long long nb, t_format *fconf);
+int		ft_itoa_formatted(long long nb, t_format *fconf, int fd);
 
 /**
  * @brief Writes a single formatted string argument to stdout.
@@ -155,7 +155,7 @@ int		ft_itoa_formatted(long long nb, t_format *fconf);
  *              flags).
  * @return Total number of characters written to stdout.
  */
-int		ft_str_formatted(char *s, t_format *fconf);
+int		ft_str_formatted(char *s, t_format *fconf, int fd);
 
 /**
  * @brief Writes a single formatted character argument to stdout.
@@ -165,7 +165,7 @@ int		ft_str_formatted(char *s, t_format *fconf);
  * @param c The character value obtained from the variadic argument list.
  * @return Always returns @c 1 (one character written).
  */
-int		ft_char_formatted(int c);
+int		ft_char_formatted(int c, int fd);
 
 /**
  * @brief Dispatches a single @c % conversion to the appropriate formatter.
@@ -184,7 +184,7 @@ int		ft_char_formatted(int c);
  * @return Offset from @p format to the conversion specifier character, so
  *         the caller can advance its cursor past the whole specifier.
  */
-int		ft_handle_vargs(char *format, va_list *ap, int *retval);
+int		ft_handle_vargs(char *format, va_list *ap, int *retval, int fd);
 
 /**
  * @brief Minimal re-implementation of the standard printf(3) function.

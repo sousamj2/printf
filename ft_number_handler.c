@@ -6,12 +6,12 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:46:23 by marisous          #+#    #+#             */
-/*   Updated: 2026/11/28 22:31:30 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:18:27 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include "libft/libft.h"
+#include "libft.h"
 #include <limits.h>
 
 /**
@@ -109,13 +109,13 @@ static void	ft_clear_allocations(t_fnum *fnum)
 		free(fnum->prenum);
 }
 
-int	ft_itoa_formatted(long long nb, t_format *fconf)
+int	ft_itoa_formatted(long long nb, t_format *fconf, int fd)
 {
 	t_fnum	fnum;
 
 	if (fconf->opt == 'p' && nb == 0)
 	{
-		ft_putstr_fd("(nil)", 1);
+		ft_putstr_fd("(nil)", fd);
 		return (5);
 	}
 	formated_number(nb, fconf, &fnum);
@@ -125,14 +125,14 @@ int	ft_itoa_formatted(long long nb, t_format *fconf)
 		fnum.nspaces = fconf->width - fnum.len_num - fnum.nzeros
 			- fnum.len_prenum;
 	if (!(fconf->flag & FLAG_MINUS))
-		ft_putchars_n_fd(' ', 1, fnum.nspaces);
-	ft_putstr_fd(fnum.prenum, 1);
+		ft_putchars_n_fd(' ', fd, fnum.nspaces);
+	ft_putstr_fd(fnum.prenum, fd);
 	if (fconf->flag & FLAG_ZERO
 		|| (fconf->prec + fnum.len_prenum) > fnum.len_num)
-		ft_putchars_n_fd('0', 1, fnum.nzeros);
-	ft_putstr_fd(fnum.num, 1);
+		ft_putchars_n_fd('0', fd, fnum.nzeros);
+	ft_putstr_fd(fnum.num, fd);
 	if (fconf->flag & FLAG_MINUS)
-		ft_putchars_n_fd(' ', 1, fnum.nspaces);
+		ft_putchars_n_fd(' ', fd, fnum.nspaces);
 	ft_clear_allocations(&fnum);
 	return (fnum.len_num + fnum.nspaces + fnum.nzeros + fnum.len_prenum);
 }

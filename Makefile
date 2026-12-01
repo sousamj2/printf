@@ -6,7 +6,7 @@
 #    By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/05 11:20:42 by marisous          #+#    #+#              #
-#    Updated: 2026/11/28 22:59:09 by marisous         ###   ########.fr        #
+#    Updated: 2026/12/01 16:12:46 by marisous         ###   ########.fr        #
 #                                                                              #
 #******************************************************************************#
 
@@ -25,6 +25,7 @@ endif
 
 NAME	= libftprintf.a
 
+INC_FOLDERS	= libft
 SRC_FOLDER_1	= libft
 SRC_FOLDER_2	= .
 

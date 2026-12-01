@@ -6,11 +6,11 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:17:11 by marisous          #+#    #+#             */
-/*   Updated: 2026/11/28 21:10:17 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:12:53 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft/libft.h"
+#include "libft.h"
 
 /**
  * @brief Allocates the output buffer and computes the highest power for
