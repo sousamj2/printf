@@ -127,42 +127,45 @@ void	ft_striter(char *s, int (*f)(int));
 void	ft_putchars_n_fd(const char c, int fd, int n);
 
 /**
- * @brief Writes a formatted integer (or pointer) to stdout.
+ * @brief Writes a formatted integer (or pointer) to a file descriptor.
  *
  * Applies precision (minimum digits), field width, left/right justification,
- * zero-padding, prefix, and sign rules as described by @p fconf.  Special
- * case: a null pointer (@c 'p' with value @c 0) outputs the literal
- * @c "(nil)".  Heap buffers allocated during formatting are freed before
- * returning.
+ * zero-padding, prefix, and sign rules as described by @p fconf, writing
+ * all output to @p fd.  Special case: a null pointer (@c 'p' with value
+ * @c 0) outputs the literal @c "(nil)".  Heap buffers allocated during
+ * formatting are freed before returning.
  *
  * @param nb    The value to format.  For @c 'p' and unsigned specifiers the
  *              caller casts to @c long long before passing.
  * @param fconf Pointer to the parsed format specifier (precision, width,
  *              flags, and conversion option).
- * @return Total number of characters written to stdout.
+ * @param fd    The file descriptor to write the formatted output to.
+ * @return Total number of characters written to @p fd.
  */
 int		ft_itoa_formatted(long long nb, t_format *fconf, int fd);
 
 /**
- * @brief Writes a single formatted string argument to stdout.
+ * @brief Writes a single formatted string argument to a file descriptor.
  *
  * Applies precision (maximum characters printed) and field width with
- * left/right justification.  A @c NULL pointer is treated as the string
- * @c "(null)".
+ * left/right justification, writing the result to @p fd.  A @c NULL
+ * pointer is treated as the string @c "(null)".
  *
  * @param s     The string to print (may be @c NULL).
  * @param fconf Pointer to the parsed format specifier (precision, width,
  *              flags).
- * @return Total number of characters written to stdout.
+ * @param fd    The file descriptor to write the formatted string to.
+ * @return Total number of characters written to @p fd.
  */
 int		ft_str_formatted(char *s, t_format *fconf, int fd);
 
 /**
- * @brief Writes a single formatted character argument to stdout.
+ * @brief Writes a single formatted character argument to a file descriptor.
  *
- * Outputs @p c via @c ft_putchar_fd() to file descriptor @c 1.
+ * Outputs @p c via @c ft_putchar_fd() to file descriptor @p fd.
  *
- * @param c The character value obtained from the variadic argument list.
+ * @param c  The character value obtained from the variadic argument list.
+ * @param fd The file descriptor to write the character to.
  * @return Always returns @c 1 (one character written).
  */
 int		ft_char_formatted(int c, int fd);
@@ -173,14 +176,15 @@ int		ft_char_formatted(int c, int fd);
  * Called by ft_printf() whenever a @c % (other than @c %%) is encountered.
  * Initialises a @c t_format, calls @c ft_next_conv() to parse the specifier,
  * then dispatches to ft_char_formatted(), ft_str_formatted(), or
- * ft_itoa_formatted() based on the conversion option.  The return value
- * of each formatter minus one is added to @p *retval (the caller increments
- * by one for the character that opened the specifier).
+ * ft_itoa_formatted(), forwarding @p fd to the selected formatter.  The
+ * return value of each formatter minus one is added to @p *retval (the
+ * caller increments by one for the character that opened the specifier).
  *
  * @param format Pointer to the @c % character in the original format string.
  * @param ap     Pointer to the variadic argument list maintained by
  *               ft_printf().
  * @param retval Pointer to the running character count; updated in place.
+ * @param fd     The file descriptor to write the formatted conversion to.
  * @return Offset from @p format to the conversion specifier character, so
  *         the caller can advance its cursor past the whole specifier.
  */
@@ -190,11 +194,11 @@ int		ft_handle_vargs(char *format, va_list *ap, int *retval, int fd);
  * @brief Minimal re-implementation of the standard printf(3) function.
  *
  * Iterates over @p format one character at a time:
- * - Literal characters are written directly to stdout.
+ * - Literal characters are written directly to stdout (@c fd = @c 1).
  * - @c %% is collapsed to a single @c % character.
- * - Any other @c % sequence is handled by ft_handle_vargs(), which
- *   parses the full specifier, consumes the matching variadic argument,
- *   and writes the formatted result to stdout.
+ * - Any other @c % sequence is handled by ft_handle_vargs() with
+ *   @c fd = @c 1, which parses the full specifier, consumes the matching
+ *   variadic argument, and writes the formatted result to stdout.
  *
  * Supported conversion specifiers: @c c, @c s, @c p, @c d, @c i,
  * @c u, @c x, @c X.

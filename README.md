@@ -23,7 +23,9 @@
 
 # Description
 
-The goal of this project is to re-implement the standard `printf(3)` function from the C library as `ft_printf`.  The function accepts a format string and a variadic number of arguments, writes the formatted output to stdout, and returns the total number of characters written — matching the behaviour described in the POSIX specification.
+The goal of this project is to re-implement the standard `printf(3)` function from the C library as `ft_printf`.  The function accepts a format string and a variadic number of arguments, writes the formatted output to stdout (file descriptor `1`), and returns the total number of characters written — matching the behaviour described in the POSIX specification.
+
+Internally, the formatting and variadic-dispatch helpers (`ft_handle_vargs`, `ft_char_formatted`, `ft_str_formatted`, `ft_itoa_formatted`) all accept a target file descriptor `fd` parameter, making the core implementation directly reusable for `dprintf`-style output to arbitrary file descriptors.
 
 The implementation is compiled into a static archive, `libftprintf.a`, which bundles the printf sources together with the functions from the previous `libft` project (located in the `libft/` sub-directory).
 
@@ -71,30 +73,31 @@ Flags may be combined freely, e.g. `%-+10d` left-justifies a signed integer in a
 
 ## Internal architecture
 
-The project is organised around the following call chain:
+The project is organised around the following call chain (`fd = 1` passed down from `ft_printf`):
 
 ```
 ft_printf()
-  └─ ft_handle_vargs()        — parse one % specifier and dispatch
-       ├─ ft_next_conv()      — scan flags / width / precision / conversion
-       ├─ ft_char_formatted() — handle %c
-       ├─ ft_str_formatted()  — handle %s (uses ft_putstr_fd_n)
-       └─ ft_itoa_formatted() — handle %p / %d / %i / %u / %x / %X
+  └─ ft_handle_vargs(..., fd)        — parse one % specifier and dispatch to fd
+       ├─ ft_next_conv()             — scan flags / width / precision / conversion
+       ├─ ft_char_formatted(..., fd) — handle %c to fd
+       ├─ ft_str_formatted(..., fd)  — handle %s to fd (uses ft_putstr_fd_n)
+       └─ ft_itoa_formatted(..., fd) — handle %p / %d / %i / %u / %x / %X to fd
             ├─ formated_number()     — build digit string + prefix
             │    ├─ ft_prenum_handler()  — allocate sign / 0x prefix
-            │    └─ ft_ibasetoa()        — convert integer to string in base N
-            └─ ft_striter()   — uppercase the hex string for %X
+            │    └─ ft_ubasetoa()        — convert unsigned integer to string in base N
+            ├─ ft_striter()          — uppercase the hex string for %X
+            └─ ft_clear_allocations()    — free heap-allocated buffers
 ```
 
 | File | Responsibility |
 |---|---|
-| `ft_printf.c` | Entry point; literal character loop, `%%` handling, dispatch |
-| `ft_variadic_handler.c` | `ft_handle_vargs` + `ft_next_conv` |
-| `ft_number_handler.c` | `ft_itoa_formatted`, `formated_number`, `ft_prenum_handler` |
-| `ft_string_handler.c` | `ft_str_formatted`, `ft_char_formatted`, `ft_putstr_fd_n`, `ft_putchars_n_fd` |
-| `ft_ibasetoa.c` | `ft_ibasetoa` — arbitrary-base integer to string |
+| `ft_printf.c` | Entry point; literal character loop, `%%` handling, dispatch with `fd = 1` |
+| `ft_variadic_handler.c` | `ft_handle_vargs` (forwards `fd`) + `static ft_next_conv` |
+| `ft_number_handler.c` | `ft_itoa_formatted` (writes to `fd`), `static formated_number`, `static ft_prenum_handler`, `static ft_clear_allocations` |
+| `ft_string_handler.c` | `ft_str_formatted` & `ft_char_formatted` (write to `fd`), `static ft_putstr_fd_n`, `ft_putchars_n_fd` |
+| `ft_ubasetoa.c` | `ft_ubasetoa` + `static ft_ubasetoa_mem` — arbitrary-base unsigned integer to string |
 | `ft_striter.c` | `ft_striter` — in-place character mapping |
-| `ft_printf.h` | Public API, `t_format`, `t_fnum`, `e_flags`; full Doxygen documentation |
+| `ft_printf.h` | Public API, `t_format`, `t_fnum`, `e_flags`; Doxygen documentation for public symbols |
 | `libft/` | Subset of libft functions bundled into the archive |
 
 
@@ -120,7 +123,7 @@ cc -Wall -Wextra -Werror main.c libftprintf.a -o my_program
 ./my_program
 ```
 
-Alternatively, use the provided `run` target which compiles `main.c` and links it against the archive in one step:
+Alternatively, you can uncomment the `main()` block in `ft_printf.c` and the `run` rule in the `Makefile` to compile and run a test binary in one step:
 
 ```bash
 make run
@@ -130,16 +133,18 @@ make run
 
 ## Makefile rules
 
-| Rule | Effect |
+| Rule / Flag | Effect |
 |---|---|
 | `make` / `make all` | Compile all object files and create `libftprintf.a` |
 | `make clean` | Remove the `objs/` directory |
 | `make fclean` | `clean` + remove `libftprintf.a` |
 | `make re` | `fclean` then `all` |
-| `make run` | Compile and link `main.c` against the archive, producing `./run` |
-| `make norm` | Run Norminette on all sources and the header, showing only issues |
-| `make eclean` | Generate `compile_commands.json` via `bear`, then `fclean` (for Emacs LSP) |
-| `make test` | Print the values of `NAME`, `OBJS`, and `SRCS` for cross-checking |
+| `make DEBUG=1` | Compile with `-g -O0` debug symbols |
+| `make WALLOW=1` | Compile without `-Werror` (keeps `-Wall -Wextra`) |
+| `make run` *(commented)* | Link `libftprintf.a` into `./run` (after uncommenting `main()` in `ft_printf.c`) |
+| `make norm` *(commented)* | Run Norminette on all sources and headers, showing only issues |
+| `make eclean` *(commented)* | Generate `compile_commands.json` via `bear`, then `fclean` (for Emacs LSP) |
+| `make test` *(commented)* | Print the values of `NAME`, `OBJS`, and `SRCS` for cross-checking |
 
 
 ## Testing
@@ -189,7 +194,7 @@ For conceptual questions and hints during development I used a ChatGPT project c
 
 Additionally, I used an AI agent (Google Antigravity) for the following:
 
-- Generating the Doxygen documentation (`@brief`, `@param`, `@return`, `@var`) placed in `ft_printf.h`.
+- Generating the Doxygen documentation (`@brief`, `@param`, `@return`, `@var`) placed in `ft_printf.h` for public symbols and on the `static` prototypes in the `.c` files.
 - Writing and proofreading this README file.
 
 

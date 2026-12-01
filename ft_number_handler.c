@@ -32,14 +32,14 @@ static void	ft_clear_allocations(t_fnum *fnum);
  * Determines and heap-allocates the appropriate prefix string based on the
  * conversion specifier and active flags:
  * - @c 'p' or @c 'x'/'X' with @c FLAG_HASH → @c "0x" (or @c "0X").
- * - Negative @c 'd' value → @c "-" (and negates @p *nb so the caller
- *   works with the absolute value).
+ * - Negative @c 'd' or @c 'i' value → @c "-" (and negates @p *nb so the
+ *   caller works with the absolute value).
  * - @c FLAG_PLUS active → @c "+".
  * - @c FLAG_SPACE active → @c " ".
  * - Otherwise sets @c fnum->prenum to the empty string @c "".
  *
  * @param nb    Pointer to the value being formatted; negated in place for
- *              negative @c 'd' conversions.
+ *              negative @c 'd' / @c 'i' conversions.
  * @param fconf Pointer to the parsed format specifier.
  * @param fnum  Pointer to the t_fnum structure whose @c prenum and
  *              @c len_prenum fields are filled in.
@@ -52,7 +52,7 @@ static int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum);
  *
  * Calls ft_prenum_handler() to set the sign/prefix, then converts the
  * absolute value to base 16 (for @c p, @c x, @c X) or base 10 (for all
- * other numeric specifiers) using ft_ibasetoa().  For @c 'X' the prefix
+ * other numeric specifiers) using ft_ubasetoa().  For @c 'X' the prefix
  * and digit string are both upper-cased in place via ft_striter().
  *
  * @param nb    The value to format.
