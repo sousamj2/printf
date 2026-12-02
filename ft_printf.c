@@ -6,13 +6,12 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 11:37:34 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/01 16:21:58 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:27:41 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 #include "libft.h"
-#include <stdio.h>
 /* %[argument$][flags][width][.precision][length modifier]conversion */
 /* "-+0# " for bonus flags */
 /* (minimum) width.precision */

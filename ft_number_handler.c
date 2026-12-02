@@ -6,13 +6,12 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:46:23 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/01 16:18:27 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:29:19 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 #include "libft.h"
-#include <limits.h>
 
 /**
  * @brief Frees the heap buffers inside a t_fnum after output is complete.
