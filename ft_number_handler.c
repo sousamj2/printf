@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:46:23 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/04 16:06:01 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:10:04 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -135,7 +135,7 @@ int	ft_itoa_formatted(long long nb, t_format *fconf, int fd)
 	if (fconf->prec + fnum.len_prenum > fnum.len_num)
         fnum.nzeros = fconf->prec - fnum.len_num;
     if ((fconf->flag & FLAG_ZERO) && fconf->width > 0)
-		fnum.nzeros = fconf->width - fnum.len_prenum - 1;
+		fnum.nzeros = fconf->width - fnum.len_prenum - fnum.len_num;
 	if (fconf->width > fnum.len_num)
 		fnum.nspaces = fconf->width - fnum.len_num - fnum.nzeros
 			- fnum.len_prenum;
