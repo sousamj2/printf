@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:46:23 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/04 15:23:54 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:35:34 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,9 +89,9 @@ static int handle_zero_case(long long nb, t_format *fconf, t_fnum *fnum)
 	{
 		fnum->prenum = ft_strdup("");
         fnum->num = ft_strdup("");
-		return (0);
+		return (1);
     }
-	return (1);
+	return (0);
 }
 
 static void	formated_number(long long nb, t_format *fconf, t_fnum *fnum)
