@@ -6,7 +6,7 @@
 #    By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/05 11:20:42 by marisous          #+#    #+#              #
-#    Updated: 2026/12/01 16:28:39 by marisous         ###   ########.fr        #
+#    Updated: 2026/12/04 10:10:44 by marisous         ###   ########.fr        #
 #                                                                              #
 #******************************************************************************#
 
@@ -68,22 +68,26 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re # norm eclean test
+bonus: all
 
-# test:
-# 	@echo NAME=$(NAME)
-# 	@echo OBJS=$(OBJS)
-# 	@echo SRCS=$(SRCS)
+.PHONY: all clean fclean re bonus norm eclean test
 
-# norm:
-# 	norminette $(SRCS) libft/libft.h ft_printf.h | grep -v ": OK!" ; status=$${PIPESTATUS[0]} ; exit $$status
-# 	@echo Norminette: all OK!
+test:
+	@echo NAME=$(NAME)
+	@echo OBJS=$(OBJS)
+	@echo SRCS=$(SRCS)
 
-# eclean:
-# 	rm -fv compile_commands.json
-# 	bear -- make
-# 	$(MAKE) fclean
+norm:
+	norminette $(SRCS) libft/libft.h ft_printf.h | grep -v ": OK!" ; status=$${PIPESTATUS[0]} ; exit $$status
+	@echo Norminette: all OK!
 
-# run: $(NAME)
-# 	$(CC) $(CFLAGS) $^ -o run
+eclean:
+	rm -fv compile_commands.json
+	bear -- make
+	$(MAKE) fclean
+
+run: $(NAME)
+	$(CC) $(CFLAGS) $^ -o run
+	./run
+	rm -f run
 
