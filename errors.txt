@@ -1,12 +1,4 @@
 minus:
-TEST(2, print(" %-2c ", '0'));
-TEST(3, print(" %-3c", '0' - 256));
-TEST(4, print("%-4c ", '0' + 256));
-TEST(5, print(" %-1c %-2c %-3c ", '0', 0, '1'));
-TEST(6, print(" %-1c %-2c %-3c ", ' ', ' ', ' '));
-TEST(7, print(" %-1c %-2c %-3c ", '1', '2', '3'));
-TEST(8, print(" %-1c %-2c %-3c ", '2', '1', 0));
-TEST(9, print(" %-1c %-2c %-3c ", 0, '1', '2'));
 TEST(22, print(" %-2p ", 1));
 TEST(23, print(" %-2p ", 15));
 TEST(24, print(" %-3p ", 16));
