@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 11:37:34 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/02 14:27:41 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/04 14:51:13 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,12 +30,7 @@ int	ft_printf(const char *format, ...)
 	p_ap = &ap;
 	while (*cur != '\0')
 	{
-		if (*cur == '%' && *(cur + 1) == '%')
-		{
-			ft_putchar_fd('%', 1);
-			cur++;
-		}
-		else if (*cur != '%')
+		if (*cur != '%')
 			ft_putchar_fd(*cur, 1);
 		else
 			cur += ft_handle_vargs(cur, p_ap, &retval, 1);
@@ -60,19 +55,8 @@ int	ft_printf(const char *format, ...)
 
 /* 	str = "test"; */
 /* 	str2 = NULL; */
-/* 	b = ft_printf("Test %% [%p] [%p] [%p] [%s] [%c]\n", */
-/* 	(void*)ULONG_MAX, str, str2, str2,'0' +256); */
-/* 	aaaa = printf("Test %% [%p] [%p] [%p] [%s] [%c]\n", */
-/* 	(void*)ULONG_MAX, str, str2, str2,'0' +256); */
-
-/*     ft_printf("char:    %c\n", 'A'); */
-/*     ft_printf("string:  %s\n", "hello"); */
-/*     ft_printf("pointer: %p\n", (void *)main); */
-/*     ft_printf("int:     %d\n", -42); */
-/*     ft_printf("uint:    %u\n", 3000000000u); */
-/*     ft_printf("hex lc:  %x\n", 255); */
-/*     ft_printf("hex uc:  %X\n", 255); */
-/*     ft_printf("percent: %%\n"); */
+/* 	b = ft_printf("Test %4% [%04d] [%p] [%p] [%s] [%c]\n",10, str, str2, str2,'0' +256); */
+/* 	aaaa = printf("Test %4% [%04d] [%p] [%p] [%s] [%c]\n",10, str, str2, str2,'0' +256); */
 
 /*     ft_printf("%d %d\n", b, aaaa); */
 /* 	return (0); */
