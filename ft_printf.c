@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 11:37:34 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/04 14:51:13 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:24:28 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,23 +41,35 @@ int	ft_printf(const char *format, ...)
 	return (retval);
 }
 
-/* #include "ft_printf.h" */
-/* #include <limits.h> */
-/* #include <stdio.h> */
-/* #include <printf.h> */
+#include "ft_printf.h"
+#include <limits.h>
+#include <stdio.h>
+#include <printf.h>
 
 /* int	main(void) */
 /* { */
 /* 	char	*str; */
 /* 	char	*str2; */
 /* 	int		aaaa; */
-/* 	int		b; */
+/* 	int		b = 0; */
 
 /* 	str = "test"; */
 /* 	str2 = NULL; */
-/* 	b = ft_printf("Test %4% [%04d] [%p] [%p] [%s] [%c]\n",10, str, str2, str2,'0' +256); */
-/* 	aaaa = printf("Test %4% [%04d] [%p] [%p] [%s] [%c]\n",10, str, str2, str2,'0' +256); */
+/* 	b = ft_printf("Test [%5.u] [%p] [%p] [%-9.1s] [%c]\n",0, str, str2, str2,'0' +256); */
+/* 	aaaa = printf("Test [%5.u] [%p] [%p] [%-9.1s] [%c]\n",0, str, str2, str2,'0' +256); */
 
+
+/*     ft_printf("char:    %c\n", 'A'); */
+/*     ft_printf("string:  %s\n", "hello"); */
+/*     ft_printf("pointer: %p\n", (void *)main); */
+/*     ft_printf("int:     %d\n", -42); */
+/*     ft_printf("uint:    %u\n", 3000000000u); */
+/*     ft_printf("hex lc:  %x\n", 255); */
+/*     printf("hex lc:  [%.i]\n", 0); */
+/*     ft_printf("hex uc:  %X\n", 255); */
+/*     ft_printf("percent: %%\n"); */
+
+    
 /*     ft_printf("%d %d\n", b, aaaa); */
 /* 	return (0); */
 /* } */
