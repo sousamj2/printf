@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 11:37:34 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/04 15:24:28 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/04 18:57:03 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,30 +46,48 @@ int	ft_printf(const char *format, ...)
 #include <stdio.h>
 #include <printf.h>
 
-/* int	main(void) */
-/* { */
-/* 	char	*str; */
-/* 	char	*str2; */
-/* 	int		aaaa; */
-/* 	int		b = 0; */
+int	main(void)
+{
+	char	*str;
+	char	*str2;
+	int		aaaa;
+	int		b = 0;
 
-/* 	str = "test"; */
-/* 	str2 = NULL; */
-/* 	b = ft_printf("Test [%5.u] [%p] [%p] [%-9.1s] [%c]\n",0, str, str2, str2,'0' +256); */
-/* 	aaaa = printf("Test [%5.u] [%p] [%p] [%-9.1s] [%c]\n",0, str, str2, str2,'0' +256); */
+	str = "test";
+	str2 = NULL;
+	/* b = ft_printf("Test [%8.0i] [%p] [%p] [%-9.1s] [%c]\n",0, str, str2, str2,'0' +256); */
+	/* aaaa = printf("Test [%8.0i] [%p] [%p] [%-9.1s] [%c]\n",0, str, str2, str2,'0' +256); */
 
 
-/*     ft_printf("char:    %c\n", 'A'); */
-/*     ft_printf("string:  %s\n", "hello"); */
-/*     ft_printf("pointer: %p\n", (void *)main); */
-/*     ft_printf("int:     %d\n", -42); */
-/*     ft_printf("uint:    %u\n", 3000000000u); */
-/*     ft_printf("hex lc:  %x\n", 255); */
-/*     printf("hex lc:  [%.i]\n", 0); */
-/*     ft_printf("hex uc:  %X\n", 255); */
-/*     ft_printf("percent: %%\n"); */
+    /* b = ft_printf("char:    [%-2c]\n", 'A'); */
+    /* aaaa = printf("char:    [%-2c]\n", 'A'); */
+    b = ft_printf("int:    [%01d]\n", 1000);
+    aaaa = printf("int:    [%01d]\n", 1000);
+    /* ft_printf("string:  %s\n", "hello"); */
+
+    b = ft_printf("pointer: [%-3p]\n", 16);
+    aaaa = printf("pointer: [%-3p]\n", 16);
+
+    /* ft_printf("pointer: %p\n", (void *)main); */
+    
+    /* printf("NULL pointer: [%-10.8s]\n", str2); */
+    /* ft_printf("NULL pointer: [%-10.8s]\n", str2); */
+    
+    /* ft_printf("int:     %d\n", -42); */
+    /* ft_printf("uint:    [%5.0i]\n", 0); */
+    /* printf("uint:    [%5.0i]\n", 0); */
+
+    /* printf   ("hex lc:  [%0110.8x]\n", 2705171059u); */
+    /* ft_printf("hex lc:  [%0110.8x]\n", 2705171059u); */
+
+    /* printf   ("hex lc:  [%03x]\n", 43); */
+    /* ft_printf("hex lc:  [%03x]\n", 43); */
+
+    /* ft_printf("hex uc:  %X\n", 255); */
+    /* ft_printf("percent: [%05%]\n"); */
+    /* printf   ("percent: [%05%]\n"); */
 
     
-/*     ft_printf("%d %d\n", b, aaaa); */
-/* 	return (0); */
-/* } */
+    ft_printf("%d %d\n", b, aaaa);
+	return (0);
+}
