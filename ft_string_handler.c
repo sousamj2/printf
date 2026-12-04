@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:47:54 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/04 17:59:28 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/04 18:08:08 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int	ft_str_formatted(char *s, t_format *fconf, int fd)
     if (s == NULL)
 	{
         s = "(null)";
-        if (fconf->prec >= 0)
+        if (fconf->prec >= 0 && fconf->prec < (int) ft_strlen(s))
 			s = "";
 		return (ft_str_formatted(s,fconf,fd));
     }
