@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:46:23 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/04 17:05:46 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:29:02 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,10 +127,7 @@ int	ft_itoa_formatted(long long nb, t_format *fconf, int fd)
 	t_fnum	fnum;
 
 	if (fconf->opt == 'p' && nb == 0)
-	{
-		ft_putstr_fd("(nil)", fd);
-		return (5);
-	}
+		return (ft_str_formatted("(nil)", fconf, fd));
 	formated_number(nb, fconf, &fnum);
 	if (fconf->prec + fnum.len_prenum > fnum.len_num)
         fnum.nzeros = fconf->prec - fnum.len_num;
@@ -144,7 +141,7 @@ int	ft_itoa_formatted(long long nb, t_format *fconf, int fd)
 	if (!(fconf->flag & FLAG_MINUS))
 		ft_putchars_n_fd(' ', fd, fnum.nspaces);
 	ft_putstr_fd(fnum.prenum, fd);
-	if (fconf->flag & FLAG_ZERO
+	if (((fconf->flag & FLAG_ZERO)  && fconf->width > 0)
 		|| (fconf->prec + fnum.len_prenum) > fnum.len_num)
 		ft_putchars_n_fd('0', fd, fnum.nzeros);
 	ft_putstr_fd(fnum.num, fd);

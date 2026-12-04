@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:31 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/04 14:47:56 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:22:28 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,9 +47,9 @@ int	ft_handle_vargs(char *cur, va_list *ap, int *retval, int fd)
 	next = (char *)ft_next_conv(cur, ptr_fc);
 	fconf.opt = *next;
 	if (fconf.opt == 'c')
-		*retval += ft_char_formatted(va_arg(*ap, int), fd) - 1;
+		*retval += ft_char_formatted(ptr_fc, va_arg(*ap, int), fd) - 1;
 	else if (fconf.opt == '%')
-		*retval += ft_char_formatted('%', fd) - 1;
+		*retval += ft_char_formatted(ptr_fc, '%', fd) - 1;
 	else if (fconf.opt == 's')
 		*retval += ft_str_formatted(va_arg(*ap, char *), ptr_fc, fd) - 1;
 	else if (fconf.opt == 'p')

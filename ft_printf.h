@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 11:37:44 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/02 14:29:37 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:17:14 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,8 +169,8 @@ int		ft_str_formatted(char *s, t_format *fconf, int fd);
  * @param fd The file descriptor to write the character to.
  * @return Always returns @c 1 (one character written).
  */
-int		ft_char_formatted(int c, int fd);
-
+/* int		ft_char_formatted(int c, int fd); */
+int	ft_char_formatted(t_format *fconf, int c, int fd);
 /**
  * @brief Dispatches a single @c % conversion to the appropriate formatter.
  *
