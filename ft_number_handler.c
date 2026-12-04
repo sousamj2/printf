@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:46:23 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/04 17:46:02 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/04 18:21:25 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,7 +132,7 @@ int	ft_itoa_formatted(long long nb, t_format *fconf, int fd)
 	formated_number(nb, fconf, &fnum);
 	if (fconf->prec + fnum.len_prenum > fnum.len_num)
         fnum.nzeros = fconf->prec - fnum.len_num;
-	else if (fconf->prec >= 0 && fconf->prec < fnum.len_prenum + fnum.len_num)
+	else if ((fconf->prec >= 0 && fconf->prec < fnum.len_prenum + fnum.len_num) || ft_tolower(fconf->opt) == 'x')
         fnum.nzeros = 0;
 	else if ((fconf->flag & FLAG_ZERO) && fconf->width > 0)
 		fnum.nzeros = fconf->width - fnum.len_prenum - fnum.len_num;
