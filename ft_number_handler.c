@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:46:23 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/04 16:14:21 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:56:28 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,8 +84,8 @@ static int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum)
 
 static int handle_zero_case(long long nb, t_format *fconf, t_fnum *fnum)
 {
-    if (nb == 0 && fconf->prec == 0
-		&& (ft_tolower(fconf->opt) == 'x' || fconf->opt == 'i' || fconf->opt == 'd'))
+    if (nb == 0 && fconf->prec == 0 && (ft_tolower(fconf->opt) == 'x'
+		|| fconf->opt == 'i' || fconf->opt == 'u' || fconf->opt == 'd'))
 	{
 		fnum->prenum = ft_strdup("");
         fnum->num = ft_strdup("");
@@ -134,7 +134,9 @@ int	ft_itoa_formatted(long long nb, t_format *fconf, int fd)
 	formated_number(nb, fconf, &fnum);
 	if (fconf->prec + fnum.len_prenum > fnum.len_num)
         fnum.nzeros = fconf->prec - fnum.len_num;
-    else if ((fconf->flag & FLAG_ZERO) && fconf->width > 0)
+	else if (fconf->prec < fnum.len_prenum + fnum.len_num)
+        fnum.nzeros = 0;
+	else if ((fconf->flag & FLAG_ZERO) && fconf->width > 0)
 		fnum.nzeros = fconf->width - fnum.len_prenum - fnum.len_num;
 	if (fconf->width > fnum.len_num)
 		fnum.nspaces = fconf->width - fnum.len_num - fnum.nzeros
