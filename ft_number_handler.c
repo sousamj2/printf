@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:46:23 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/04 17:29:02 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:46:02 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,7 @@ static int handle_zero_case(long long nb, t_format *fconf, t_fnum *fnum)
 	{
 		fnum->prenum = ft_strdup("");
         fnum->num = ft_strdup("");
+		fnum->nspaces = fconf->width;
 		return (1);
     }
 	return (0);
