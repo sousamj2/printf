@@ -6,11 +6,11 @@
 #    By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/05 11:20:42 by marisous          #+#    #+#              #
-#    Updated: 2026/12/04 10:10:44 by marisous         ###   ########.fr        #
+#    Updated: 2026/12/05 21:14:52 by marisous         ###   ########.fr        #
 #                                                                              #
 #******************************************************************************#
 
-DEBUG = 0
+DEBUG = 1
 WALLOW = 0
 SHELL := /bin/bash
 
@@ -70,7 +70,7 @@ re: fclean all
 
 bonus: all
 
-.PHONY: all clean fclean re bonus norm eclean test
+.PHONY: all clean fclean re bonus norm eclean test run
 
 test:
 	@echo NAME=$(NAME)
@@ -88,6 +88,6 @@ eclean:
 
 run: $(NAME)
 	$(CC) $(CFLAGS) $^ -o run
-	./run
-	rm -f run
+	valgrind --leak-check=full ./run
+	@# rm -f run
 

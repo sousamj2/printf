@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:31 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/04 17:22:28 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/05 22:51:03 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ int	ft_handle_vargs(char *cur, va_list *ap, int *retval, int fd)
 	char		*next;
 	t_format	*ptr_fc;
 
-    ptr_fc = &fconf;
+	ptr_fc = &fconf;
 	fconf.prec = -1;
 	fconf.width = -1;
 	fconf.flag = 0;
@@ -62,6 +62,18 @@ int	ft_handle_vargs(char *cur, va_list *ap, int *retval, int fd)
 	return (next - cur);
 }
 
+static size_t	ft_handle_cursor_width(char *c, t_format *fconf)
+{
+	char	*width;
+	size_t	retval;
+
+	fconf->width = ft_atoi(c);
+	width = ft_ubasetoa(fconf->width, 10);
+	retval = ft_strlen(width) - 1;
+	free(width);
+	return (retval);
+}
+
 static char	*ft_next_conv(char *c, t_format *fconf)
 {
 	while (*c != '\0')
@@ -73,13 +85,10 @@ static char	*ft_next_conv(char *c, t_format *fconf)
 		else if (*c == '.')
 			fconf->prec = ft_atoi(c + 1);
 		else if (*c >= '1' && *c <= '9' && fconf->prec < 0)
-		{
-			fconf->width = ft_atoi(c);
-			c += (ft_strlen(ft_ubasetoa(fconf->width, 10)) - 1);
-		}
+			c += ft_handle_cursor_width(c, fconf);
 		else if (*c == '#')
 			fconf->flag |= FLAG_HASH;
-		else if (*c == '0')
+		else if (*c == '0' && fconf->prec < 0)
 			fconf->flag |= FLAG_ZERO;
 		else if (*c == '-')
 			fconf->flag |= FLAG_MINUS;

@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:47:54 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/04 18:47:03 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/05 22:49:34 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ int	ft_char_formatted(t_format *fconf, int c, int fd)
 	ft_putchar_fd(c, fd);
 	if ((fconf->flag & FLAG_MINUS) && fconf->opt != '%')
 		ft_putchars_n_fd(' ', fd, fconf->width -1);
-	return (1 + (fconf->width -1)*(fconf->width >= 0));
+	return (1 + (fconf->width -1) * (fconf->width >= 0));
 }
 
 int	ft_str_formatted(char *s, t_format *fconf, int fd)
@@ -42,14 +42,14 @@ int	ft_str_formatted(char *s, t_format *fconf, int fd)
 	int		nspaces;
 	int		len;
 
-    if (s == NULL)
+	if (s == NULL)
 	{
-        s = "(null)";
-        if (fconf->prec >= 0 && fconf->prec < (int) ft_strlen(s))
+		s = "(null)";
+		if (fconf->prec >= 0 && fconf->prec < (int) ft_strlen(s))
 			s = "";
-		return (ft_str_formatted(s,fconf,fd));
-    }
-    len = (int) ft_strlen(s);
+		return (ft_str_formatted(s, fconf, fd));
+	}
+	len = (int) ft_strlen(s);
 	if (0 <= fconf->prec && fconf->prec < len)
 		len = fconf->prec;
 	nspaces = fconf->width - len;
