@@ -17,13 +17,14 @@
  * @brief Scans a format string past @c % to find and parse one conversion.
  *
  * Advances @p c past flag characters (@c -, @c 0, @c #, @c +, @c space),
- * an optional field-width digit sequence, an optional @c .precision value,
- * and finally the conversion specifier letter.  All parsed modifiers are
- * written into @p fconf.  Width parsing advances @p c by the number of
- * digits consumed so the outer loop does not re-process them.
+ * an optional field-width digit sequence (via ft_handle_cursor_width()
+ * when @c fconf->prec < @c 0), an optional @c .precision value, and finally
+ * the conversion specifier character (@c c, @c s, @c p, @c d, @c i, @c u,
+ * @c x, @c X, or @c %).  All parsed modifiers are written into @p fconf.
+ * The @c '0' flag is only recognised before @c '.' (@c fconf->prec < @c 0).
  *
- * @param c     Pointer into the format string; on entry points at or after
- *              the @c % character.
+ * @param c     Pointer into the format string; on entry points at the
+ *              opening @c % character.
  * @param fconf Pointer to a @c t_format structure to fill in; must be
  *              initialised with @c prec = @c width = @c -1 and @c flag = @c 0
  *              by the caller before the call.
@@ -62,6 +63,18 @@ int	ft_handle_vargs(char *cur, va_list *ap, int *retval, int fd)
 	return (next - cur);
 }
 
+/**
+ * @brief Parses a field-width integer and computes the cursor advance offset.
+ *
+ * Converts the decimal digits starting at @p c with @c ft_atoi(), stores the
+ * result in @c fconf->width, and measures its digit count via ft_ubasetoa()
+ * so the caller's scan loop skips past the remaining width digits.
+ *
+ * @param c     Pointer to the first digit of the field width.
+ * @param fconf Pointer to the @c t_format structure whose @c width field is
+ *              updated.
+ * @return Number of additional characters to advance @p c (digit count - 1).
+ */
 static size_t	ft_handle_cursor_width(char *c, t_format *fconf)
 {
 	char	*width;

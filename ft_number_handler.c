@@ -14,14 +14,15 @@
 #include "libft.h"
 
 /**
- * @brief Frees the heap buffers inside a t_fnum after output is complete.
+ * @brief Frees heap buffers inside a t_fnum and computes total output length.
  *
- * Always frees @c fnum->num.  Frees @c fnum->prenum only when it is non-NULL
- * and non-empty (the empty-string sentinel @c "" is a string literal and must
- * not be passed to @c free()).
+ * Always frees @c fnum->num, and frees @c fnum->prenum whenever it is non-NULL
+ * (all prefixes, including @c "", are heap-allocated).  Returns the sum of
+ * digit count, prefix length, zero padding, and space padding written.
  *
  * @param fnum Pointer to the @c t_fnum whose @c num and @c prenum fields are
  *             to be released.
+ * @return Total number of characters written for this conversion.
  */
 static int	ft_finalize_putnb(t_fnum *fnum);
 
@@ -35,7 +36,7 @@ static int	ft_finalize_putnb(t_fnum *fnum);
  *   caller works with the absolute value).
  * - @c FLAG_PLUS active → @c "+".
  * - @c FLAG_SPACE active → @c " ".
- * - Otherwise sets @c fnum->prenum to the empty string @c "".
+ * - Otherwise heap-allocates the empty string @c "".
  *
  * @param nb    Pointer to the value being formatted; negated in place for
  *              negative @c 'd' / @c 'i' conversions.
@@ -49,10 +50,12 @@ static int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum);
 /**
  * @brief Builds the numeric string and prefix for a formatted output.
  *
- * Calls ft_prenum_handler() to set the sign/prefix, then converts the
- * absolute value to base 16 (for @c p, @c x, @c X) or base 10 (for all
- * other numeric specifiers) using ft_ubasetoa().  For @c 'X' the prefix
- * and digit string are both upper-cased in place via ft_striter().
+ * Resets @c nzeros and @c nspaces, then delegates zero-value edge cases to
+ * handle_zero_case().  Otherwise calls ft_prenum_handler() to set the
+ * sign/prefix and converts the absolute value to base 16 (for @c p, @c x,
+ * @c X) or base 10 (for all other numeric specifiers) using ft_ubasetoa().
+ * For @c 'X' the prefix and digit string are upper-cased in place via
+ * ft_striter().
  *
  * @param nb    The value to format.
  * @param fconf Pointer to the parsed format specifier.
@@ -82,6 +85,19 @@ static int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum)
 	return (fnum->len_prenum);
 }
 
+/**
+ * @brief Handles zero-value formatting edge cases for numeric conversions.
+ *
+ * When @p nb is @c 0 and precision is explicitly @c 0, produces empty @c num
+ * and @c prenum strings and sets @c nspaces to @c fconf->width.  When @p nb
+ * is @c 0 for @c 'x' or @c 'X' with @c FLAG_HASH, suppresses the @c "0x"/@c "0X"
+ * prefix, emits @c "0", and adjusts @c nspaces for @c fconf->width.
+ *
+ * @param nb    The numeric value being formatted.
+ * @param fconf Pointer to the parsed format specifier.
+ * @param fnum  Pointer to the t_fnum structure populated on a match.
+ * @return @c 1 if a zero special case was handled, @c 0 otherwise.
+ */
 static int	handle_zero_case(long long nb, t_format *fconf, t_fnum *fnum)
 {
 	if (nb != 0)

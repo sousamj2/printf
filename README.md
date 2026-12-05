@@ -77,23 +77,26 @@ The project is organised around the following call chain (`fd = 1` passed down f
 
 ```
 ft_printf()
-  └─ ft_handle_vargs(..., fd)        — parse one % specifier and dispatch to fd
-       ├─ ft_next_conv()             — scan flags / width / precision / conversion
-       ├─ ft_char_formatted(..., fd) — handle %c to fd
-       ├─ ft_str_formatted(..., fd)  — handle %s to fd (uses ft_putstr_fd_n)
-       └─ ft_itoa_formatted(..., fd) — handle %p / %d / %i / %u / %x / %X to fd
-            ├─ formated_number()     — build digit string + prefix
-            │    ├─ ft_prenum_handler()  — allocate sign / 0x prefix
-            │    └─ ft_ubasetoa()        — convert unsigned integer to string in base N
-            ├─ ft_striter()          — uppercase the hex string for %X
-            └─ ft_clear_allocations()    — free heap-allocated buffers
+  └─ ft_handle_vargs(..., fd)           — parse one % specifier and dispatch to fd
+       ├─ ft_next_conv()                — scan flags / width / precision / conversion
+       │    └─ ft_handle_cursor_width() — parse field width and compute cursor advance
+       ├─ ft_char_formatted(..., fd)    — handle %c and %% to fd
+       ├─ ft_str_formatted(..., fd)     — handle %s to fd (uses ft_putstr_fd_n)
+       └─ ft_itoa_formatted(..., fd)    — handle %p / %d / %i / %u / %x / %X to fd
+            ├─ ft_str_formatted()       — render "(nil)" for null %p with width/flags
+            ├─ formated_number()        — build digit string + prefix
+            │    ├─ handle_zero_case()  — handle 0 with .0 precision or # flag
+            │    ├─ ft_prenum_handler() — allocate sign / 0x prefix
+            │    ├─ ft_ubasetoa()       — convert unsigned integer to string in base N
+            │    └─ ft_striter()        — uppercase the hex string/prefix for %X
+            └─ ft_finalize_putnb()      — free heap buffers and return printed length
 ```
 
 | File | Responsibility |
 |---|---|
-| `ft_printf.c` | Entry point; literal character loop, `%%` handling, dispatch with `fd = 1` |
-| `ft_variadic_handler.c` | `ft_handle_vargs` (forwards `fd`) + `static ft_next_conv` |
-| `ft_number_handler.c` | `ft_itoa_formatted` (writes to `fd`), `static formated_number`, `static ft_prenum_handler`, `static ft_clear_allocations` |
+| `ft_printf.c` | Entry point; literal character loop and dispatch with `fd = 1` |
+| `ft_variadic_handler.c` | `ft_handle_vargs` (forwards `fd`, handles `%%`), `static ft_next_conv`, `static ft_handle_cursor_width` |
+| `ft_number_handler.c` | `ft_itoa_formatted` (writes to `fd`), `static formated_number`, `static handle_zero_case`, `static ft_prenum_handler`, `static ft_finalize_putnb` |
 | `ft_string_handler.c` | `ft_str_formatted` & `ft_char_formatted` (write to `fd`), `static ft_putstr_fd_n`, `ft_putchars_n_fd` |
 | `ft_ubasetoa.c` | `ft_ubasetoa` + `static ft_ubasetoa_mem` — arbitrary-base unsigned integer to string |
 | `ft_striter.c` | `ft_striter` — in-place character mapping |
@@ -194,7 +197,7 @@ For conceptual questions and hints during development I used a ChatGPT project c
 
 Additionally, I used an AI agent (Google Antigravity) for the following:
 
-- Generating the Doxygen documentation (`@brief`, `@param`, `@return`, `@var`) placed in `ft_printf.h` for public symbols and on the `static` prototypes in the `.c` files.
+- Generating the Doxygen documentation (`@brief`, `@param`, `@return`, `@var`) placed in `ft_printf.h` for public symbols and in the `.c` files for `static` functions.
 - Writing and proofreading this README file.
 
 

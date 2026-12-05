@@ -50,7 +50,8 @@ enum e_flags
  * @var t_format::width  Minimum field width (@c -1 when not specified).
  * @var t_format::flag   Bitwise OR of zero or more @c e_flags values.
  * @var t_format::opt    The conversion specifier character
- *                       (@c c, @c s, @c p, @c d, @c i, @c u, @c x, @c X).
+ *                       (@c c, @c s, @c p, @c d, @c i, @c u, @c x, @c X,
+ *                       or @c %).
  */
 typedef struct s_format
 {
@@ -63,12 +64,12 @@ typedef struct s_format
 /**
  * @brief Intermediate buffer used while rendering a formatted number.
  *
- * Populated by formated_number() and ft_prenum_handler() before the
- * final output is written to the file descriptor.
+ * Populated by formated_number(), handle_zero_case(), and
+ * ft_prenum_handler() before the final output is written to the file
+ * descriptor.
  *
  * @var t_fnum::prenum      Heap-allocated prefix string (@c "-", @c "+",
- *                          @c " ", @c "0x", or @c "0X"), or @c "" when no
- *                          prefix is needed.
+ *                          @c " ", @c "0x", @c "0X", or @c "").
  * @var t_fnum::num         Heap-allocated string of the absolute numeric
  *                          digits (base-10 or base-16).
  * @var t_fnum::nzeros      Number of leading zeros required by the precision.
@@ -133,11 +134,13 @@ void	ft_putchars_n_fd(const char c, int fd, int n);
  * Applies precision (minimum digits), field width, left/right justification,
  * zero-padding, prefix, and sign rules as described by @p fconf, writing
  * all output to @p fd.  Special case: a null pointer (@c 'p' with value
- * @c 0) outputs the literal @c "(nil)".  Heap buffers allocated during
- * formatting are freed before returning.
+ * @c 0) delegates to ft_str_formatted() with @c "(nil)" so width and
+ * alignment flags still apply.  Heap buffers allocated during formatting
+ * are freed before returning.
  *
- * @param nb    The value to format.  For @c 'p' and unsigned specifiers the
- *              caller casts to @c long long before passing.
+ * @param nb    The value to format.  For @c 'p' the caller casts to
+ *              @c unsigned @c long @c long, and for @c 'u'/@c 'x'/@c 'X'
+ *              passes @c unsigned @c int (converted to @c long @c long).
  * @param fconf Pointer to the parsed format specifier (precision, width,
  *              flags, and conversion option).
  * @param fd    The file descriptor to write the formatted output to.
@@ -150,7 +153,8 @@ int		ft_itoa_formatted(long long nb, t_format *fconf, int fd);
  *
  * Applies precision (maximum characters printed) and field width with
  * left/right justification, writing the result to @p fd.  A @c NULL
- * pointer is treated as the string @c "(null)".
+ * pointer is treated as @c "(null)", or as @c "" when an explicit
+ * precision smaller than the length of @c "(null)" is given.
  *
  * @param s     The string to print (may be @c NULL).
  * @param fconf Pointer to the parsed format specifier (precision, width,
@@ -163,18 +167,23 @@ int		ft_str_formatted(char *s, t_format *fconf, int fd);
 /**
  * @brief Writes a single formatted character argument to a file descriptor.
  *
- * Outputs @p c via @c ft_putchar_fd() to file descriptor @p fd.
+ * Outputs @p c via @c ft_putchar_fd() to file descriptor @p fd.  When
+ * @c fconf->opt is not @c '%', applies @c fconf->width space padding before
+ * or after @p c according to @c FLAG_MINUS.
  *
- * @param c  The character value obtained from the variadic argument list.
- * @param fd The file descriptor to write the character to.
- * @return Always returns @c 1 (one character written).
+ * @param fconf Pointer to the parsed format specifier (width, flags, and
+ *              conversion option).
+ * @param c     The character value obtained from the variadic argument list
+ *              (or @c '%' for a literal percent conversion).
+ * @param fd    The file descriptor to write the character to.
+ * @return Total number of characters written to @p fd.
  */
-/* int		ft_char_formatted(int c, int fd); */
 int		ft_char_formatted(t_format *fconf, int c, int fd);
+
 /**
  * @brief Dispatches a single @c % conversion to the appropriate formatter.
  *
- * Called by ft_printf() whenever a @c % (other than @c %%) is encountered.
+ * Called by ft_printf() whenever a @c % is encountered (including @c %%).
  * Initialises a @c t_format, calls @c ft_next_conv() to parse the specifier,
  * then dispatches to ft_char_formatted(), ft_str_formatted(), or
  * ft_itoa_formatted(), forwarding @p fd to the selected formatter.  The
@@ -196,13 +205,12 @@ int		ft_handle_vargs(char *format, va_list *ap, int *retval, int fd);
  *
  * Iterates over @p format one character at a time:
  * - Literal characters are written directly to stdout (@c fd = @c 1).
- * - @c %% is collapsed to a single @c % character.
- * - Any other @c % sequence is handled by ft_handle_vargs() with
- *   @c fd = @c 1, which parses the full specifier, consumes the matching
- *   variadic argument, and writes the formatted result to stdout.
+ * - Any @c % sequence (including @c %%) is handled by ft_handle_vargs()
+ *   with @c fd = @c 1, which parses the full specifier, consumes any
+ *   matching variadic argument, and writes the formatted result to stdout.
  *
  * Supported conversion specifiers: @c c, @c s, @c p, @c d, @c i,
- * @c u, @c x, @c X.
+ * @c u, @c x, @c X, @c %.
  *
  * Supported flags (bonus): @c -, @c 0, @c #, @c +, @c ' ' (space).
  *
