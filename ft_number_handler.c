@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:46:23 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/05 23:16:46 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:35:00 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,21 @@ static int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum);
  */
 static void	formated_number(long long nb, t_format *fconf, t_fnum *fnum);
 
+/**
+ * @brief Handles zero-value formatting edge cases for numeric conversions.
+ *
+ * When @p nb is @c 0 and precision is explicitly @c 0, produces empty @c num
+ * and @c prenum strings and sets @c nspaces to @c fconf->width.  When @p nb
+ * is @c 0 for @c 'x' or @c 'X' with @c FLAG_HASH, suppresses the @c "0x"/@c "0X"
+ * prefix, emits @c "0", and adjusts @c nspaces for @c fconf->width.
+ *
+ * @param nb    The numeric value being formatted.
+ * @param fconf Pointer to the parsed format specifier.
+ * @param fnum  Pointer to the t_fnum structure populated on a match.
+ * @return @c 1 if a zero special case was handled, @c 0 otherwise.
+ */
+static int	handle_zero_case(long long nb, t_format *fconf, t_fnum *fnum);
+
 static int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum)
 {
 	fnum->prenum = NULL;
@@ -85,19 +100,6 @@ static int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum)
 	return (fnum->len_prenum);
 }
 
-/**
- * @brief Handles zero-value formatting edge cases for numeric conversions.
- *
- * When @p nb is @c 0 and precision is explicitly @c 0, produces empty @c num
- * and @c prenum strings and sets @c nspaces to @c fconf->width.  When @p nb
- * is @c 0 for @c 'x' or @c 'X' with @c FLAG_HASH, suppresses the @c "0x"/@c "0X"
- * prefix, emits @c "0", and adjusts @c nspaces for @c fconf->width.
- *
- * @param nb    The numeric value being formatted.
- * @param fconf Pointer to the parsed format specifier.
- * @param fnum  Pointer to the t_fnum structure populated on a match.
- * @return @c 1 if a zero special case was handled, @c 0 otherwise.
- */
 static int	handle_zero_case(long long nb, t_format *fconf, t_fnum *fnum)
 {
 	if (nb != 0)

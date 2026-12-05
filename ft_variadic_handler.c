@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:31 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/05 22:51:03 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:36:19 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,21 @@
  *         string, or @c NULL if the end of string is reached without
  *         finding a recognised specifier.
  */
-static char	*ft_next_conv(char *c, t_format *fconf);
+static char		*ft_next_conv(char *c, t_format *fconf);
+
+/**
+ * @brief Parses a field-width integer and computes the cursor advance offset.
+ *
+ * Converts the decimal digits starting at @p c with @c ft_atoi(), stores the
+ * result in @c fconf->width, and measures its digit count via ft_ubasetoa()
+ * so the caller's scan loop skips past the remaining width digits.
+ *
+ * @param c     Pointer to the first digit of the field width.
+ * @param fconf Pointer to the @c t_format structure whose @c width field is
+ *              updated.
+ * @return Number of additional characters to advance @p c (digit count - 1).
+ */
+static size_t	ft_handle_cursor_width(char *c, t_format *fconf);
 
 int	ft_handle_vargs(char *cur, va_list *ap, int *retval, int fd)
 {
@@ -63,18 +77,6 @@ int	ft_handle_vargs(char *cur, va_list *ap, int *retval, int fd)
 	return (next - cur);
 }
 
-/**
- * @brief Parses a field-width integer and computes the cursor advance offset.
- *
- * Converts the decimal digits starting at @p c with @c ft_atoi(), stores the
- * result in @c fconf->width, and measures its digit count via ft_ubasetoa()
- * so the caller's scan loop skips past the remaining width digits.
- *
- * @param c     Pointer to the first digit of the field width.
- * @param fconf Pointer to the @c t_format structure whose @c width field is
- *              updated.
- * @return Number of additional characters to advance @p c (digit count - 1).
- */
 static size_t	ft_handle_cursor_width(char *c, t_format *fconf)
 {
 	char	*width;
