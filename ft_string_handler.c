@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:47:54 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/05 22:49:34 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/16 20:48:21 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,23 +25,34 @@
  * @param fd The file descriptor to write to.
  * @param n  Maximum number of characters to write.
  */
-static void	ft_putstr_fd_n(const char *s, int fd, int n);
+static int	ft_putstr_fd_n(const char *s, int fd, int n);
 
 int	ft_char_formatted(t_format *fconf, int c, int fd)
 {
+	int retval;
+
+	retval = 0;	
 	if (!(fconf->flag & FLAG_MINUS) && fconf->opt != '%')
-		ft_putchars_n_fd(' ', fd, fconf->width -1);
-	ft_putchar_fd(c, fd);
+		retval = ft_putchars_n_fd(' ', fd, fconf->width - 1);
+	if (retval < 0)
+		return (-1);
+	retval = ft_putchar_fd(c, fd);
+	if (retval < 0)
+		return (-1);
 	if ((fconf->flag & FLAG_MINUS) && fconf->opt != '%')
-		ft_putchars_n_fd(' ', fd, fconf->width -1);
+		retval = ft_putchars_n_fd(' ', fd, fconf->width -1);
+	if (retval < 0)
+		return (-1);
 	return (1 + (fconf->width -1) * (fconf->width >= 0));
 }
 
 int	ft_str_formatted(char *s, t_format *fconf, int fd)
 {
-	int		nspaces;
-	int		len;
+	int	nspaces;
+	int	len;
+	int	retval;
 
+	retval = 0;	
 	if (s == NULL)
 	{
 		s = "(null)";
@@ -56,34 +67,46 @@ int	ft_str_formatted(char *s, t_format *fconf, int fd)
 	if (nspaces < 0)
 		nspaces = 0;
 	if (!(fconf->flag & FLAG_MINUS))
-		ft_putchars_n_fd(' ', fd, nspaces);
-	ft_putstr_fd_n(s, fd, len);
+		retval = ft_putchars_n_fd(' ', fd, nspaces);
+	if (retval < 0)
+		return (-1);
+	retval = ft_putstr_fd_n(s, fd, len);
+	if (retval < 0)
+		return (-1);
 	if (fconf->flag & FLAG_MINUS)
-		ft_putchars_n_fd(' ', fd, nspaces);
+		retval = ft_putchars_n_fd(' ', fd, nspaces);
+	if (retval < 0)
+		return (-1);
 	return (len + nspaces);
 }
 
-static void	ft_putstr_fd_n(const char *s, int fd, int n)
+static int	ft_putstr_fd_n(const char *s, int fd, int n)
 {
 	int	index;
+	int	retval;
 
 	index = 0;
 	while (*s != '\0' && index < n)
 	{
-		ft_putchar_fd(*s, fd);
+		retval = ft_putchar_fd(*s, fd);
+		if (retval < 0)
+			return (-1);
 		s++;
 		index++;
 	}
+	return (0);
 }
 
-void	ft_putchars_n_fd(const char c, int fd, int n)
+int	ft_putchars_n_fd(const char c, int fd, int n)
 {
 	int	index;
 
 	index = 0;
 	while (index < n)
 	{
-		ft_putchar_fd(c, fd);
+		if (ft_putchar_fd(c, fd) < 0)
+			return (-1);
 		index++;
 	}
+	return (0);
 }

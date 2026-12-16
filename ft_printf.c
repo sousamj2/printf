@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 11:37:34 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/05 23:11:19 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/16 20:54:25 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ int	ft_printf(const char *format, ...)
 	va_list	*p_ap;
 	int		retval;
 	char	*cur;
+	int		check;
 
 	retval = 0;
 	cur = (char *) format;
@@ -31,9 +32,14 @@ int	ft_printf(const char *format, ...)
 	while (*cur != '\0')
 	{
 		if (*cur != '%')
-			ft_putchar_fd(*cur, 1);
+			check = ft_putchar_fd(*cur, 1);
 		else
-			cur += ft_handle_vargs(cur, p_ap, &retval, 1);
+		{
+			check = ft_handle_vargs(cur, p_ap, &retval, 1);
+			cur += check;
+		}
+		if (check < 0)
+			return (-1);
 		cur++;
 		retval++;
 	}
@@ -64,8 +70,8 @@ int	ft_printf(const char *format, ...)
 /*     /\* b = ft_printf("hash:    [%#3x]\n", 0); *\/ */
 /* 	/\* aaaa = printf("hash:    [%#3x]\n", 0); *\/ */
 /*     /\* ft_printf("string:  %s\n", "hello"); *\/ */
-/*     b = ft_printf("pointer: [%5.0i]\n", 0); */
-/*     aaaa = printf("pointer: [%5.0i]\n", 0); */
+/*     /\* b = ft_printf("pointer: [%5.0i]\n", 0); *\/ */
+/*     /\* aaaa = printf("pointer: [%5.0i]\n", 0); *\/ */
 /*     /\* ft_printf("pointer: %p\n", (void *)main); *\/ */
 /*     /\* printf("NULL pointer: [%-10.8s]\n", str2); *\/ */
 /*     /\* ft_printf("NULL pointer: [%-10.8s]\n", str2); *\/ */
@@ -78,7 +84,13 @@ int	ft_printf(const char *format, ...)
 /*     /\* ft_printf("hex lc:  [%03x]\n", 43); *\/ */
 /*     /\* ft_printf("hex uc:  %X\n", 255); *\/ */
 /*     /\* ft_printf("percent: [%05%]\n"); *\/ */
-/*     /\* printf   ("percent: [%05%]\n"); *\/ */
+/* 	/\* printf   ("percent: [%05%]\n"); *\/ */
+/* 	b = ft_printf("value=%d/%i hex=%x/%X unsigned=%u text=%s char=%c %%\n\n", */
+/* 				  -1735137375, 1735137374, 2897500191u, 2897500191u, 2897500191u,"edge%case", 8); */
+/* 	aaaa = printf("value=%d/%i hex=%x/%X unsigned=%u text=%s char=%c %%\n\n", */
+/* 				  -1735137375, 1735137374, 2897500191u, 2897500191u, 2897500191u,"edge%case", 8); */
+
+	
 /*     ft_printf("%d %d\n", b, aaaa); */
 /* 	return (0); */
 /* } */

@@ -6,17 +6,19 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 21:34:23 by marisous          #+#    #+#             */
-/*   Updated: 2026/11/01 21:34:23 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/16 19:24:11 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_putstr_fd(char *s, int fd)
+int	ft_putstr_fd(char *s, int fd)
 {
 	while (*s != '\0')
 	{
-		ft_putchar_fd(*s, fd);
+		if (ft_putchar_fd(*s, fd) < 0)
+			return (-1);
 		s++;
 	}
+	return (0);
 }

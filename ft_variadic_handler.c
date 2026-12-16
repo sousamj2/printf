@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:31 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/05 23:36:19 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/16 20:13:14 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,7 @@ int	ft_handle_vargs(char *cur, va_list *ap, int *retval, int fd)
 	t_format	fconf;
 	char		*next;
 	t_format	*ptr_fc;
+	int			check;
 
 	ptr_fc = &fconf;
 	fconf.prec = -1;
@@ -61,19 +62,23 @@ int	ft_handle_vargs(char *cur, va_list *ap, int *retval, int fd)
 	fconf.opt = '\0';
 	next = (char *)ft_next_conv(cur, ptr_fc);
 	fconf.opt = *next;
+	check = 0;
 	if (fconf.opt == 'c')
-		*retval += ft_char_formatted(ptr_fc, va_arg(*ap, int), fd) - 1;
+		check = ft_char_formatted(ptr_fc, va_arg(*ap, int), fd);
 	else if (fconf.opt == '%')
-		*retval += ft_char_formatted(ptr_fc, '%', fd) - 1;
+		check = ft_char_formatted(ptr_fc, '%', fd);
 	else if (fconf.opt == 's')
-		*retval += ft_str_formatted(va_arg(*ap, char *), ptr_fc, fd) - 1;
+		check = ft_str_formatted(va_arg(*ap, char *), ptr_fc, fd);
 	else if (fconf.opt == 'p')
-		*retval += ft_itoa_formatted((unsigned long long)va_arg(*ap, void *),
-				ptr_fc, fd) - 1 ;
+		check = ft_itoa_formatted((unsigned long long)va_arg(*ap, void *),
+				ptr_fc, fd);
 	else if (ft_tolower(fconf.opt) == 'x' || fconf.opt == 'u')
-		*retval += ft_itoa_formatted(va_arg(*ap, unsigned int), ptr_fc, fd) - 1;
+		check = ft_itoa_formatted(va_arg(*ap, unsigned int), ptr_fc, fd);
 	else
-		*retval += ft_itoa_formatted(va_arg(*ap, int), ptr_fc, fd) - 1;
+		check = ft_itoa_formatted(va_arg(*ap, int), ptr_fc, fd);
+	if (check < 0)
+		return (-1);
+	*retval += check - 1;
 	return (next - cur);
 }
 

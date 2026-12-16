@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 11:37:44 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/05 23:16:21 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/16 20:45:56 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,7 +126,7 @@ void	ft_striter(char *s, int (*f)(int));
  * @param fd The file descriptor to write to.
  * @param n  Number of times to write @p c.
  */
-void	ft_putchars_n_fd(const char c, int fd, int n);
+int		ft_putchars_n_fd(const char c, int fd, int n);
 
 /**
  * @brief Writes a formatted integer (or pointer) to a file descriptor.

@@ -6,13 +6,16 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 17:07:11 by marisous          #+#    #+#             */
-/*   Updated: 2026/11/01 17:07:11 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/16 19:24:39 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_putchar_fd(char c, int fd)
+int	ft_putchar_fd(char c, int fd)
 {
-	write(fd, &c, 1);
+	if (write(fd, &c, 1) < 0)
+		return (-1);
+	else
+		return (0);
 }
