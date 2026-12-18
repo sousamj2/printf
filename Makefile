@@ -6,13 +6,15 @@
 #    By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/05 11:20:42 by marisous          #+#    #+#              #
-#    Updated: 2026/12/05 21:14:52 by marisous         ###   ########.fr        #
+#    Updated: 2026/12/18 21:03:44 by marisous         ###   ########.fr        #
 #                                                                              #
 #******************************************************************************#
 
 DEBUG = 1
 WALLOW = 0
 SHELL := /bin/bash
+NMEM	= 0
+
 
 CC	= cc
 CFLAGS	= -Wall -Wextra -Werror $(addprefix -I, $(INC_FOLDERS))
@@ -22,6 +24,10 @@ endif
 ifeq ($(DEBUG),1)
 	CFLAGS	+= -g -O0
 endif
+
+# MALLOC	= -Wl,--wrap=malloc,--wrap=free
+
+# CFLAGS	+= $(MALLOC) -DCHECK_MEM_NUM=$(NMEM)
 
 NAME	= libftprintf.a
 
@@ -36,7 +42,7 @@ PART_1	= 	strlen memset bzero toupper tolower \
 		strdup putchar_fd putstr_fd strncmp
 
 PART_2	= 	printf ubasetoa striter \
-		number_handler string_handler variadic_handler \
+		number_handler string_handler variadic_handler
 
 SRCS1	=	$(addsuffix .c, $(addprefix ft_, $(PART_1)))
 SRCS2	=	$(addsuffix .c, $(addprefix ft_, $(PART_2)))
@@ -88,6 +94,6 @@ eclean:
 
 run: $(NAME)
 	$(CC) $(CFLAGS) $^ -o run
-	valgrind --leak-check=full ./run
+	valgrind --leak-check=full --show-leak-kinds=all --error-exitcode=1 --track-origins=yes -s ./run
 	@# rm -f run
 

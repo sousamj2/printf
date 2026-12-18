@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:46:23 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/16 23:39:10 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/18 20:22:56 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,12 +110,14 @@ static int	handle_zero_case(long long nb, t_format *fconf, t_fnum *fnum)
 	{
 		fnum->prenum = ft_strdup("");
 		if (fnum->prenum == NULL)
-			return ((ft_finalize_putnb(fnum, -1)));
+			return (-1);
+			/* return ((ft_finalize_putnb(fnum, -1))); */
 		fnum->len_num = 0;
 		fnum->len_prenum = 0;
 		fnum->num = ft_strdup("");
 		if (fnum->num == NULL)
-			return (ft_finalize_putnb(fnum, -1));
+			return (-1);
+			/* return (ft_finalize_putnb(fnum, -1)); */
 		fnum->nspaces = fconf->width;
 		return (1);
 	}
@@ -123,10 +125,12 @@ static int	handle_zero_case(long long nb, t_format *fconf, t_fnum *fnum)
 	{
 		fnum->prenum = ft_strdup("");
 		if (fnum->prenum == NULL)
-			return ((ft_finalize_putnb(fnum, -1)));
+			return (-1);
+			/* return ((ft_finalize_putnb(fnum, -1))); */
 		fnum->num = ft_strdup("0");
 		if (fnum->num == NULL)
-			return (ft_finalize_putnb(fnum, -1));
+			return (-1);
+			/* return (ft_finalize_putnb(fnum, -1)); */
 		fnum->len_num = 1;
 		fnum->len_prenum = 0;
 		if (fconf->width > 0)
@@ -150,7 +154,8 @@ static int	formated_number(long long nb, t_format *fconf, t_fnum *fnum)
 	{
 		fnum->num = ft_ubasetoa(nb, 16);
 		if (fnum->num == NULL)
-			return (ft_finalize_putnb(fnum, -1));
+			/* return (ft_finalize_putnb(fnum, -1)); */
+			return (-1);
 		if (fconf->opt == 'X')
 		{
 			ft_striter(fnum->prenum, ft_toupper);
@@ -160,14 +165,16 @@ static int	formated_number(long long nb, t_format *fconf, t_fnum *fnum)
 	else
 		fnum->num = ft_ubasetoa(nb, 10);
 	if (fnum->num == NULL)	
-		return (ft_finalize_putnb(fnum, -1));	
+		return (-1);
+		/* return (ft_finalize_putnb(fnum, -1));	 */
 	fnum->len_num = (int) ft_strlen(fnum->num);
 	return (0);
 }
 
 static int	ft_finalize_putnb(t_fnum *fnum, int retval)
 {
-	free(fnum->num);
+	if (fnum->num != NULL)
+		free(fnum->num);
 	if (fnum->prenum != NULL)
 		free(fnum->prenum);
 	if (retval < 0)
@@ -181,10 +188,14 @@ int	ft_itoa_formatted(long long nb, t_format *fconf, int fd)
 	t_fnum	fnum;
 	int		retval;
 
-	retval = 0;	
+	retval = 0;
+	fnum.prenum = NULL;
+	fnum.num = NULL;
 	if (fconf->opt == 'p' && nb == 0)
 		return (ft_str_formatted("(nil)", fconf, fd));
-	formated_number(nb, fconf, &fnum);
+	retval = formated_number(nb, fconf, &fnum);
+	if (retval < 0)
+		return (ft_finalize_putnb(&fnum, retval));
 	if (fconf->prec + fnum.len_prenum > fnum.len_num)
 		fnum.nzeros = fconf->prec - fnum.len_num;
 	else if ((fconf->prec >= 0 && fconf->prec < fnum.len_prenum + fnum.len_num)

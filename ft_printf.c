@@ -6,9 +6,19 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 11:37:34 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/16 20:54:25 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/18 21:04:09 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+
+#include "ft_printf.h"
+#include <limits.h>
+#include <stdio.h>
+#include <printf.h>
+
+size_t get_mem_curr();
+void __wrap_free(void *ptr);
+void *__wrap_malloc(size_t size);
 
 #include "ft_printf.h"
 #include "libft.h"
@@ -47,11 +57,7 @@ int	ft_printf(const char *format, ...)
 	return (retval);
 }
 
-/* #include "ft_printf.h" */
-/* #include <limits.h> */
-/* #include <stdio.h> */
-/* #include <printf.h> */
-/* int	main(void) */
+/* int	amain(void) */
 /* { */
 /* 	char	*str; */
 /* 	char	*str2; */
@@ -59,10 +65,15 @@ int	ft_printf(const char *format, ...)
 /* 	int		b = 0; */
 /* 	str = "test"; */
 /* 	str2 = NULL; */
-/* 	b = ft_printf("Test [%8.0i] [%p] [%p] [%-9.1s] [%c]\r", */
+/* 	b = ft_printf("%X %XX %X\n\n", 1u, 2u, 4294967293u); */
+/* 	/\* b = ft_printf("%p %p %p\n", (void *)str, (void *)0, (void *)(str + 700)); */
+/* 	 *\/ */
+
+/* 	/\* printf("-------------------%ld\n", get_mem_curr()); *\/ */
+/* /\* 	b = ft_printf("Test [%8.0i] [%p] [%p] [%-9.1s] [%c]\r", *\/ */
+/* /\* 0, str, str2, str2,'0' +256); *\/ */
+/* 	aaaa = printf("Test [%8.0i] [%p] [%p] [%-9.1s] [%c]", */
 /* 0, str, str2, str2,'0' +256); */
-/* 	/\* aaaa = printf("Test [%8.0i] [%p] [%p] [%-9.1s] [%c]", */
-/* 0, str, str2, str2,'0' +256); *\/ */
 /*     /\* b = ft_printf("char:    [%-2c]\n", 'A'); *\/ */
 /*     /\* aaaa = printf("char:    [%-2c]\n", 'A'); *\/ */
 /*     /\* b = ft_printf("int:    [%01d]\n", 10000); *\/ */
