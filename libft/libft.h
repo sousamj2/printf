@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 15:36:15 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/16 20:14:40 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/18 22:42:29 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int				ft_strncmp(const char *s1, const char *s2, size_t n);
  * @param c Character to output.
  * @param fd File descriptor on which to write.
  */
-int			ft_putchar_fd(char c, int fd);
+int				ft_putchar_fd(char c, int fd);
 
 /**
  * @brief Outputs the string 's' to the given file descriptor.
@@ -49,7 +49,7 @@ int			ft_putchar_fd(char c, int fd);
  * @param s String to output.
  * @param fd File descriptor on which to write.
  */
-int			ft_putstr_fd(char *s, int fd);
+int				ft_putstr_fd(char *s, int fd);
 
 /**
  * @brief Outputs the integer 'n' to the given file descriptor.
@@ -57,7 +57,7 @@ int			ft_putstr_fd(char *s, int fd);
  * @param n Integer to output.
  * @param fd File descriptor on which to write.
  */
-int			ft_putnbr_fd(int n, int fd);
+int				ft_putnbr_fd(int n, int fd);
 
 /**
  * @brief Locates the first occurrence of character c in the string s.

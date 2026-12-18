@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:31 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/16 20:13:14 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/18 23:23:56 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,38 +48,51 @@ static char		*ft_next_conv(char *c, t_format *fconf);
  */
 static size_t	ft_handle_cursor_width(char *c, t_format *fconf);
 
+t_format		*ft_init_fconf(char *cur, char **next);
+
+t_format	*ft_init_fconf(char *cur, char **next)
+{
+	t_format	*ptr_fc;
+
+	ptr_fc = malloc(sizeof(t_format));
+	if (ptr_fc == NULL || cur == NULL)
+		return (NULL);
+	ptr_fc->prec = -1;
+	ptr_fc->width = -1;
+	ptr_fc->flag = 0;
+	ptr_fc->opt = '\0';
+	*next = (char *)ft_next_conv(cur, ptr_fc);
+	ptr_fc->opt = **next;
+	return (ptr_fc);
+}
+
 int	ft_handle_vargs(char *cur, va_list *ap, int *retval, int fd)
 {
-	t_format	fconf;
 	char		*next;
 	t_format	*ptr_fc;
 	int			check;
 
-	ptr_fc = &fconf;
-	fconf.prec = -1;
-	fconf.width = -1;
-	fconf.flag = 0;
-	fconf.opt = '\0';
-	next = (char *)ft_next_conv(cur, ptr_fc);
-	fconf.opt = *next;
+	ptr_fc = ft_init_fconf(cur, &next);
+	if (ptr_fc == NULL)
+		return (-1);
 	check = 0;
-	if (fconf.opt == 'c')
+	if (ptr_fc->opt == 'c')
 		check = ft_char_formatted(ptr_fc, va_arg(*ap, int), fd);
-	else if (fconf.opt == '%')
+	else if (ptr_fc->opt == '%')
 		check = ft_char_formatted(ptr_fc, '%', fd);
-	else if (fconf.opt == 's')
+	else if (ptr_fc->opt == 's')
 		check = ft_str_formatted(va_arg(*ap, char *), ptr_fc, fd);
-	else if (fconf.opt == 'p')
+	else if (ptr_fc->opt == 'p')
 		check = ft_itoa_formatted((unsigned long long)va_arg(*ap, void *),
 				ptr_fc, fd);
-	else if (ft_tolower(fconf.opt) == 'x' || fconf.opt == 'u')
+	else if (ft_tolower(ptr_fc->opt) == 'x' || ptr_fc->opt == 'u')
 		check = ft_itoa_formatted(va_arg(*ap, unsigned int), ptr_fc, fd);
 	else
 		check = ft_itoa_formatted(va_arg(*ap, int), ptr_fc, fd);
 	if (check < 0)
-		return (-1);
+		return (free(ptr_fc), -1);
 	*retval += check - 1;
-	return (next - cur);
+	return (free(ptr_fc), next - cur);
 }
 
 static size_t	ft_handle_cursor_width(char *c, t_format *fconf)

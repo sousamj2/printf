@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:47:54 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/16 20:48:21 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/18 23:33:24 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,13 @@
  */
 static int	ft_putstr_fd_n(const char *s, int fd, int n);
 
+static int	ft_null_str_handler(char *s, t_format *fconf, int fd);
+
 int	ft_char_formatted(t_format *fconf, int c, int fd)
 {
-	int retval;
+	int	retval;
 
-	retval = 0;	
+	retval = 0;
 	if (!(fconf->flag & FLAG_MINUS) && fconf->opt != '%')
 		retval = ft_putchars_n_fd(' ', fd, fconf->width - 1);
 	if (retval < 0)
@@ -46,20 +48,23 @@ int	ft_char_formatted(t_format *fconf, int c, int fd)
 	return (1 + (fconf->width -1) * (fconf->width >= 0));
 }
 
+int	ft_null_str_handler(char *s, t_format *fconf, int fd)
+{
+	s = "(null)";
+	if (fconf->prec >= 0 && fconf->prec < (int) ft_strlen(s))
+		s = "";
+	return (ft_str_formatted(s, fconf, fd));
+}
+
 int	ft_str_formatted(char *s, t_format *fconf, int fd)
 {
 	int	nspaces;
 	int	len;
 	int	retval;
 
-	retval = 0;	
+	retval = 0;
 	if (s == NULL)
-	{
-		s = "(null)";
-		if (fconf->prec >= 0 && fconf->prec < (int) ft_strlen(s))
-			s = "";
-		return (ft_str_formatted(s, fconf, fd));
-	}
+		return (ft_null_str_handler(s, fconf, fd));
 	len = (int) ft_strlen(s);
 	if (0 <= fconf->prec && fconf->prec < len)
 		len = fconf->prec;

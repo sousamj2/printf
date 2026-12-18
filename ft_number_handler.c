@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:46:23 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/18 20:22:56 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/18 23:34:49 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,13 +111,11 @@ static int	handle_zero_case(long long nb, t_format *fconf, t_fnum *fnum)
 		fnum->prenum = ft_strdup("");
 		if (fnum->prenum == NULL)
 			return (-1);
-			/* return ((ft_finalize_putnb(fnum, -1))); */
 		fnum->len_num = 0;
 		fnum->len_prenum = 0;
 		fnum->num = ft_strdup("");
 		if (fnum->num == NULL)
 			return (-1);
-			/* return (ft_finalize_putnb(fnum, -1)); */
 		fnum->nspaces = fconf->width;
 		return (1);
 	}
@@ -126,11 +124,9 @@ static int	handle_zero_case(long long nb, t_format *fconf, t_fnum *fnum)
 		fnum->prenum = ft_strdup("");
 		if (fnum->prenum == NULL)
 			return (-1);
-			/* return ((ft_finalize_putnb(fnum, -1))); */
 		fnum->num = ft_strdup("0");
 		if (fnum->num == NULL)
 			return (-1);
-			/* return (ft_finalize_putnb(fnum, -1)); */
 		fnum->len_num = 1;
 		fnum->len_prenum = 0;
 		if (fconf->width > 0)
@@ -143,10 +139,10 @@ static int	handle_zero_case(long long nb, t_format *fconf, t_fnum *fnum)
 static int	formated_number(long long nb, t_format *fconf, t_fnum *fnum)
 {
 	int	retval;
-	
+
 	fnum->nzeros = 0;
 	fnum->nspaces = 0;
-	retval = handle_zero_case(nb, fconf, fnum);	
+	retval = handle_zero_case(nb, fconf, fnum);
 	if (retval != 0)
 		return (retval);
 	ft_prenum_handler(&nb, fconf, fnum);
@@ -154,7 +150,6 @@ static int	formated_number(long long nb, t_format *fconf, t_fnum *fnum)
 	{
 		fnum->num = ft_ubasetoa(nb, 16);
 		if (fnum->num == NULL)
-			/* return (ft_finalize_putnb(fnum, -1)); */
 			return (-1);
 		if (fconf->opt == 'X')
 		{
@@ -164,9 +159,8 @@ static int	formated_number(long long nb, t_format *fconf, t_fnum *fnum)
 	}
 	else
 		fnum->num = ft_ubasetoa(nb, 10);
-	if (fnum->num == NULL)	
+	if (fnum->num == NULL)
 		return (-1);
-		/* return (ft_finalize_putnb(fnum, -1));	 */
 	fnum->len_num = (int) ft_strlen(fnum->num);
 	return (0);
 }
