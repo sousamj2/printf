@@ -104,34 +104,25 @@ static int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum)
 
 static int	handle_zero_case(long long nb, t_format *fconf, t_fnum *fnum)
 {
-	if (nb != 0)
-		return (0);
-	if (fconf->prec == 0)
+	if (nb == 0)
 	{
 		fnum->prenum = ft_strdup("");
 		if (fnum->prenum == NULL)
 			return (-1);
-		fnum->len_num = 0;
 		fnum->len_prenum = 0;
-		fnum->num = ft_strdup("");
-		if (fnum->num == NULL)
-			return (-1);
-		fnum->nspaces = fconf->width;
-		return (1);
-	}
-	if (ft_tolower(fconf->opt) == 'x' && fconf->flag & FLAG_HASH)
-	{
-		fnum->prenum = ft_strdup("");
-		if (fnum->prenum == NULL)
-			return (-1);
-		fnum->num = ft_strdup("0");
-		if (fnum->num == NULL)
-			return (-1);
-		fnum->len_num = 1;
-		fnum->len_prenum = 0;
-		if (fconf->width > 0)
-			fnum->nspaces = fconf->width - 1;
-		return (1);
+		if (fconf->prec == 0)
+			fnum->num = ft_strdup("");
+		if (ft_tolower(fconf->opt) == 'x' && fconf->flag & FLAG_HASH)
+			fnum->num = ft_strdup("0");
+		if ((ft_tolower(fconf->opt) == 'x' && fconf->flag & FLAG_HASH)
+			|| !fconf->prec)
+		{
+			if (fnum->num == NULL)
+				return (-1);
+			fnum->len_num = ft_strlen(fnum->num);
+			fnum->nspaces = fconf->width - (fconf->width > 0);
+			return (1);
+		}
 	}
 	return (0);
 }
