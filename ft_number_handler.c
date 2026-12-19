@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:46:23 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/18 23:34:49 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:06:13 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,24 +64,8 @@ static int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum);
  */
 static int	formated_number(long long nb, t_format *fconf, t_fnum *fnum);
 
-/**
- * @brief Handles zero-value formatting edge cases for numeric conversions.
- *
- * When @p nb is @c 0 and precision is explicitly @c 0, produces empty @c num
- * and @c prenum strings and sets @c nspaces to @c fconf->width.  When @p nb
- * is @c 0 for @c 'x' or @c 'X' with @c FLAG_HASH, suppresses the @c "0x"/@c "0X"
- * prefix, emits @c "0", and adjusts @c nspaces for @c fconf->width.
- *
- * @param nb    The numeric value being formatted.
- * @param fconf Pointer to the parsed format specifier.
- * @param fnum  Pointer to the t_fnum structure populated on a match.
- * @return @c 1 if a zero special case was handled, @c 0 otherwise.
- */
-static int	handle_zero_case(long long nb, t_format *fconf, t_fnum *fnum);
-
 static int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum)
 {
-	fnum->prenum = NULL;
 	if (fconf->opt == 'p'
 		|| (ft_tolower(fconf->opt) == 'x' && fconf->flag & FLAG_HASH))
 		fnum->prenum = ft_strdup("0x");
@@ -100,31 +84,6 @@ static int	ft_prenum_handler(long long *nb, t_format *fconf, t_fnum *fnum)
 		return (ft_finalize_putnb(fnum, -1));
 	fnum->len_prenum = ft_strlen(fnum->prenum);
 	return (fnum->len_prenum);
-}
-
-static int	handle_zero_case(long long nb, t_format *fconf, t_fnum *fnum)
-{
-	if (nb == 0)
-	{
-		fnum->prenum = ft_strdup("");
-		if (fnum->prenum == NULL)
-			return (-1);
-		fnum->len_prenum = 0;
-		if (fconf->prec == 0)
-			fnum->num = ft_strdup("");
-		if (ft_tolower(fconf->opt) == 'x' && fconf->flag & FLAG_HASH)
-			fnum->num = ft_strdup("0");
-		if ((ft_tolower(fconf->opt) == 'x' && fconf->flag & FLAG_HASH)
-			|| !fconf->prec)
-		{
-			if (fnum->num == NULL)
-				return (-1);
-			fnum->len_num = ft_strlen(fnum->num);
-			fnum->nspaces = fconf->width - (fconf->width > 0);
-			return (1);
-		}
-	}
-	return (0);
 }
 
 static int	formated_number(long long nb, t_format *fconf, t_fnum *fnum)
@@ -156,61 +115,78 @@ static int	formated_number(long long nb, t_format *fconf, t_fnum *fnum)
 	return (0);
 }
 
-static int	ft_finalize_putnb(t_fnum *fnum, int retval)
+t_fnum	*ft_initialize_fnum(long long nb, t_format *fconf,
+	t_fnum **fnum, int retval)
 {
-	if (fnum->num != NULL)
-		free(fnum->num);
-	if (fnum->prenum != NULL)
-		free(fnum->prenum);
-	if (retval < 0)
-		return (-1);
-	return (fnum->len_num + fnum->nspaces * (fnum->nspaces > 0)
-		+ fnum->nzeros * (fnum->nzeros > 0) + fnum->len_prenum);
+	*fnum = NULL;
+	*fnum = malloc(sizeof(t_fnum));
+	if (*fnum == NULL)
+		return (NULL);
+	(*fnum)->prenum = NULL;
+	(*fnum)->num = NULL;
+	(*fnum)->len_num = 0;
+	(*fnum)->len_prenum = 0;
+	retval = formated_number(nb, fconf, *fnum);
+	if (retval < 0 && ft_finalize_putnb(*fnum, retval))
+		return (NULL);
+	if (fconf->prec + (*fnum)->len_prenum > (*fnum)->len_num)
+		(*fnum)->nzeros = fconf->prec - (*fnum)->len_num;
+	else if ((fconf->prec != -1 && ft_tolower(fconf->opt) == 'x')
+		|| (fconf->prec >= 0
+			&& fconf->prec < (*fnum)->len_prenum + (*fnum)->len_num))
+		(*fnum)->nzeros = 0;
+	else if ((fconf->flag & FLAG_ZERO) && fconf->width > 0)
+		(*fnum)->nzeros = fconf->width - (*fnum)->len_prenum - (*fnum)->len_num;
+	if (fconf->width > (*fnum)->len_num)
+		(*fnum)->nspaces = fconf->width - (*fnum)->len_num - (*fnum)->nzeros
+			- (*fnum)->len_prenum;
+	return (*fnum);
 }
 
-int	ft_itoa_formatted(long long nb, t_format *fconf, int fd)
+static int	ft_finalize_putnb(t_fnum *fnum, int retval)
 {
-	t_fnum	fnum;
-	int		retval;
+	if (fnum != NULL && fnum->num != NULL)
+		free(fnum->num);
+	if (fnum != NULL && fnum->prenum != NULL)
+		free(fnum->prenum);
+	if (retval < 0)
+	{
+		free(fnum);
+		return (-1);
+	}
+	retval = fnum->len_num + fnum->nspaces * (fnum->nspaces > 0)
+		+ fnum->nzeros * (fnum->nzeros > 0) + fnum->len_prenum;
+	free(fnum);
+	return (retval);
+}
 
-	retval = 0;
-	fnum.prenum = NULL;
-	fnum.num = NULL;
+int	ft_itoa_formatted(long long nb, t_format *fconf, int fd, int retval)
+{
+	t_fnum	*fnum;
+
 	if (fconf->opt == 'p' && nb == 0)
 		return (ft_str_formatted("(nil)", fconf, fd));
-	retval = formated_number(nb, fconf, &fnum);
-	if (retval < 0)
-		return (ft_finalize_putnb(&fnum, retval));
-	if (fconf->prec + fnum.len_prenum > fnum.len_num)
-		fnum.nzeros = fconf->prec - fnum.len_num;
-	else if ((fconf->prec >= 0 && fconf->prec < fnum.len_prenum + fnum.len_num)
-		|| (fconf->prec != -1 && ft_tolower(fconf->opt) == 'x'))
-		fnum.nzeros = 0;
-	else if ((fconf->flag & FLAG_ZERO) && fconf->width > 0)
-		fnum.nzeros = fconf->width - fnum.len_prenum - fnum.len_num;
-	if (fconf->width > fnum.len_num)
-		fnum.nspaces = fconf->width - fnum.len_num - fnum.nzeros
-			- fnum.len_prenum;
+	fnum = ft_initialize_fnum(nb, fconf, &fnum, 0);
 	if (!(fconf->flag & FLAG_MINUS))
-		retval = ft_putchars_n_fd(' ', fd, fnum.nspaces);
+		retval = ft_putchars_n_fd(' ', fd, fnum->nspaces);
 	if (retval < 0)
-		return (ft_finalize_putnb(&fnum, retval));
-	retval = ft_putstr_fd(fnum.prenum, fd);
+		return (ft_finalize_putnb(fnum, retval));
+	retval = ft_putstr_fd(fnum->prenum, fd);
 	if (retval < 0)
-		return (ft_finalize_putnb(&fnum, retval));
+		return (ft_finalize_putnb(fnum, retval));
 	if (((fconf->flag & FLAG_ZERO) && fconf->width > 0)
-		|| (fconf->prec + fnum.len_prenum) > fnum.len_num)
-		retval = ft_putchars_n_fd('0', fd, fnum.nzeros);
+		|| (fconf->prec + fnum->len_prenum) > fnum->len_num)
+		retval = ft_putchars_n_fd('0', fd, fnum->nzeros);
 	if (retval < 0)
-		return (ft_finalize_putnb(&fnum, retval));
-	retval = ft_putstr_fd(fnum.num, fd);
+		return (ft_finalize_putnb(fnum, retval));
+	retval = ft_putstr_fd(fnum->num, fd);
 	if (retval < 0)
-		return (ft_finalize_putnb(&fnum, retval));
+		return (ft_finalize_putnb(fnum, retval));
 	if (fconf->flag & FLAG_MINUS)
-		retval = ft_putchars_n_fd(' ', fd, fnum.nspaces);
+		retval = ft_putchars_n_fd(' ', fd, fnum->nspaces);
 	if (retval < 0)
-		return (ft_finalize_putnb(&fnum, retval));
-	return (ft_finalize_putnb(&fnum, retval));
+		return (ft_finalize_putnb(fnum, retval));
+	return (ft_finalize_putnb(fnum, retval));
 }
 
 /* '' (left-justified) < '0' (left zeros) < '-' (left spaces)*/

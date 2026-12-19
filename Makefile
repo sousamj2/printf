@@ -6,7 +6,7 @@
 #    By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/05 11:20:42 by marisous          #+#    #+#              #
-#    Updated: 2026/12/18 21:03:44 by marisous         ###   ########.fr        #
+#    Updated: 2026/12/19 17:03:46 by marisous         ###   ########.fr        #
 #                                                                              #
 #******************************************************************************#
 
@@ -42,7 +42,8 @@ PART_1	= 	strlen memset bzero toupper tolower \
 		strdup putchar_fd putstr_fd strncmp
 
 PART_2	= 	printf ubasetoa striter \
-		number_handler string_handler variadic_handler
+		number_handler number_handler_utils \
+		string_handler variadic_handler
 
 SRCS1	=	$(addsuffix .c, $(addprefix ft_, $(PART_1)))
 SRCS2	=	$(addsuffix .c, $(addprefix ft_, $(PART_2)))

@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 11:37:34 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/18 23:00:46 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:07:33 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,23 +62,24 @@ int	ft_helper(va_list *p_ap, char *cur, int fd)
 /* #include <stdio.h> */
 /* #include <printf.h> */
 
-/* size_t get_mem_curr(); */
-/* void __wrap_free(void *ptr); */
-/* void *__wrap_malloc(size_t size); */
-/* int	amain(void) */
+/* /\* size_t get_mem_curr(); *\/ */
+/* /\* void __wrap_free(void *ptr); *\/ */
+/* /\* void *__wrap_malloc(size_t size); *\/ */
+/* int	main(void) */
 /* { */
 /* 	char	*str; */
 /* 	char	*str2; */
-/* 	int		aaaa; */
+/* 	int		aaaa = 0; */
 /* 	int		b = 0; */
 /* 	str = "test"; */
 /* 	str2 = NULL; */
-/* 	b = ft_printf("%X %XX %X\n\n", 1u, 2u, 4294967293u); */
-/* b = ft_printf("%p %p %p\n", (void *)str, (void *)0, (void *)(str + 700));*/
+/* /\* 	b = ft_printf("%X %XX %X\n\n", 1u, 2u, 4294967293u); *\/ */
+/* /\* b = ft_printf("%p %p %p\n", (void *)str, (void *)0,
+(void *)(str + 700)); *\/ */
 /* 	/\* printf("-------------------%ld\n", get_mem_curr()); *\/ */
 /* /\* 	b = ft_printf("Test [%8.0i] [%p] [%p] [%-9.1s] [%c]\r", *\/ */
 /* /\* 0, str, str2, str2,'0' +256); *\/ */
-/* 	aaaa = printf("Test [%8.0i] [%p] [%p] [%-9.1s] [%c]", */
+/* 	aaaa = printf("Test [%8.0i] [%p] [%p] [%-9.1s] [%c]\n", */
 /* 0, str, str2, str2,'0' +256); */
 /*     /\* b = ft_printf("char:    [%-2c]\n", 'A'); *\/ */
 /*     /\* aaaa = printf("char:    [%-2c]\n", 'A'); *\/ */
@@ -99,7 +100,7 @@ int	ft_helper(va_list *p_ap, char *cur, int fd)
 /*     /\* ft_printf("hex lc:  [%0110.8x]\n", 2705171059u); *\/ */
 /*     /\* printf   ("hex lc:  [%03x]\n", 43); *\/ */
 /*     /\* ft_printf("hex lc:  [%03x]\n", 43); *\/ */
-/*     /\* ft_printf("hex uc:  %X\n", 255); *\/ */
+/*     /\* ft_printf("hex uc:  %d\n", 255); *\/ */
 /*     /\* ft_printf("percent: [%05%]\n"); *\/ */
 /* 	/\* printf   ("percent: [%05%]\n"); *\/ */
 /*     ft_printf("%d %d\n", b, aaaa); */

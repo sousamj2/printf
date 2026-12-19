@@ -6,7 +6,7 @@
 /*   By: marisous <marisous@student.42lisb...>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:31 by marisous          #+#    #+#             */
-/*   Updated: 2026/12/18 23:23:56 by marisous         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:58:27 by marisous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,11 +84,11 @@ int	ft_handle_vargs(char *cur, va_list *ap, int *retval, int fd)
 		check = ft_str_formatted(va_arg(*ap, char *), ptr_fc, fd);
 	else if (ptr_fc->opt == 'p')
 		check = ft_itoa_formatted((unsigned long long)va_arg(*ap, void *),
-				ptr_fc, fd);
+				ptr_fc, fd, 0);
 	else if (ft_tolower(ptr_fc->opt) == 'x' || ptr_fc->opt == 'u')
-		check = ft_itoa_formatted(va_arg(*ap, unsigned int), ptr_fc, fd);
+		check = ft_itoa_formatted(va_arg(*ap, unsigned int), ptr_fc, fd, 0);
 	else
-		check = ft_itoa_formatted(va_arg(*ap, int), ptr_fc, fd);
+		check = ft_itoa_formatted(va_arg(*ap, int), ptr_fc, fd, 0);
 	if (check < 0)
 		return (free(ptr_fc), -1);
 	*retval += check - 1;
